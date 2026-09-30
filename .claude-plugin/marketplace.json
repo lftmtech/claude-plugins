@@ -1,0 +1,15 @@
+{
+  "name": "lftm",
+  "description": "Plugins internos da LFTM Tech para Claude Code.",
+  "owner": {
+    "name": "LFTM Tech"
+  },
+  "plugins": [
+    {
+      "name": "lftm-review",
+      "source": "./plugins/lftm-review",
+      "description": "Code review LFTM — local (pré-PR) e de PRs abertos no GitHub.",
+      "version": "1.0.0"
+    }
+  ]
+}

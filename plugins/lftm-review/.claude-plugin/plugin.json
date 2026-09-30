@@ -1,0 +1,6 @@
+{
+  "name": "lftm-review",
+  "description": "Code review no padrão LFTM: revisão local antes do PR e revisão de PRs abertos no GitHub, com CLAUDE.md, Padrões Imutáveis de contrato, Jira e checklist .NET.",
+  "version": "1.0.0",
+  "author": { "name": "LFTM Tech" }
+}
