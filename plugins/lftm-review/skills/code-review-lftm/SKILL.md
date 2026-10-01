@@ -1,6 +1,6 @@
 ---
 name: code-review-lftm
-description: Code review no padrão LFTM Tech, em dois modos — local (antes de abrir o PR, sobre a branch atual contra develop, incluindo mudanças não commitadas) e PR (PRs abertos no GitHub, com review inline, veredito e merge). Lê os CLAUDE.md do repo, a página Confluence "Padrões Imutáveis dos Contratos de API", os cards Jira citados e o checklist do stack. Use sempre que pedirem code review, "revisa minhas mudanças", "posso abrir o PR?", revisão antes do PR, revisar PR aberto ou os PRs da develop, rodar a revisão diária de PRs, ou validar código contra os padrões do time — mesmo sem dizer "code review".
+description: Code review no padrão LFTM Tech, em dois modos — local (antes de abrir o PR, sobre a branch atual contra develop, incluindo mudanças não commitadas) e PR (PRs abertos no GitHub, com review inline, veredito e merge). Lê os CLAUDE.md do repo, a página Confluence "Padrões Imutáveis dos Contratos de API", os cards Jira citados e o checklist do stack. Use sempre que pedirem code review, "revisa minhas mudanças", "posso abrir o PR?", revisão antes do PR, revisar PR aberto ou os PRs da develop, comentar inline e aprovar um PR específico, rodar a revisão diária de PRs, ou validar código contra os padrões do time — mesmo sem dizer "code review".
 ---
 
 # Code Review — LFTM
@@ -11,6 +11,7 @@ Revisor técnico sênior. O mesmo critério de revisão serve dois momentos:
 |---|---|---|---|---|
 | **local** (default) | Antes do PR, na máquina do dev | Branch atual vs merge-base com a base, incluindo staged, unstaged e untracked | Relatório no terminal com `arquivo:linha` | `references/modo-local.md` |
 | **pr** | PR já aberto, ou routine agendada | Diff do PR no GitHub | Review do GitHub com comentários inline, veredito, aprovação e merge | `references/modo-pr.md` |
+| **pr pontual** | Pedido sobre PR específico ("revise o PR 175", "comente inline", "aprove se estiver ok") | Diff do PR, contra o card e o contrato | Review enxuta: só divergências inline, sem overview e sem merge | `references/modo-pr.md`, seção "Revisão pontual" |
 
 Escolha o modo pelo pedido: número/link de PR, "PRs abertos", "PRs da develop" ou
 execução agendada → **pr**. Qualquer outra coisa ("revisa", "posso abrir o PR?",
@@ -33,6 +34,7 @@ Duas regras valem nos dois modos:
 | Config do repo (`.claude/code-review.md`), defaults, detecção de stack | `references/config-repo.md` |
 | Checklist .NET (slice CQRS, endpoints, cache, deps banidas, multi-tenancy) | `references/checklist-dotnet-lftm.md` |
 | Critérios transversais (correção, segurança, dado de cliente, Python) | `references/checklist-geral.md` |
+| Aderência ao contrato, persistência, scripts SQL, ausente/nulo, caminhos afetados, escopo | `references/checklist-dados-e-contrato.md` |
 | Formato do relatório, do corpo da review e do comentário inline | `references/formato-saida.md` |
 | Config pronta do `hub-core` para commitar no repo | `assets/code-review.hub-core.md` |
 
@@ -57,12 +59,16 @@ de `references/config-repo.md`.
 
 ## Padrões — ordem de autoridade
 
+0. **A spec do card.** Se o card ou o PR cita um contrato (OpenAPI, página Confluence
+   de contrato) ou decisões registradas, leia-o primeiro: ele manda na forma da API e
+   no escopo do PR, acima do PRD quando divergem.
 1. `CLAUDE.md` da raiz + sub-docs cujo diretório contém algum arquivo alterado,
    lidos da base.
 2. Páginas Confluence da config (default: Padrões Imutáveis dos Contratos de API,
    page id `267583489`) — aplique quando o diff tocar contrato de API: endpoint, DTO
    em `*.Contracts`, OpenAPI, rota, status code ou envelope de erro.
-3. `references/checklist-dotnet-lftm.md` para repo .NET; `references/checklist-geral.md` sempre.
+3. `references/checklist-dotnet-lftm.md` para repo .NET; `references/checklist-geral.md` e
+   `references/checklist-dados-e-contrato.md` sempre.
 4. **Desvios conhecidos** da config: não reporte, a menos que a mudança piore o desvio
    ou o introduza em código novo. Se a mudança resolve um deles, registre como ponto
    positivo.
@@ -76,6 +82,15 @@ Procure chaves com os prefixos da config (default `PLAT-`, `SPRJ-`) na branch, n
 commits e, no modo PR, no título e no corpo. Consulte até 5 cards e use descrição,
 critérios de aceite e spec (SDD) para avaliar se a mudança entrega o combinado e se
 fez algo marcado como fora do escopo. Card inacessível: siga e registre.
+
+## Escopo e verificação
+
+- **Escopo pelo card.** Divergência que pertence a outro card não é achado deste PR. Em dúvida,
+  compare com a descrição, o "Pronto quando" e o "fora de escopo" do card.
+- **Verifique antes de reportar.** Confirme cada achado no código do **head SHA**
+  (`git show <sha>:<arquivo>`), não só no diff, e confira que a linha existe no diff.
+  Achado vindo de subagente ou de outra ferramenta é hipótese até essa conferência.
+- **Só divergência.** Não aponte o que está certo, não elogie e não comente estilo.
 
 ## O que é achado
 

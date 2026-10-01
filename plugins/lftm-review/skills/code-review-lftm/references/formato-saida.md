@@ -91,24 +91,31 @@ Sem achado, não crie comentário inline para preencher.
 
 ## 2. Comentário inline
 
-1 a 3 frases. Severidade, problema, regra violada com a fonte, correção. O dev tem que
-conseguir agir sem abrir mais nada.
+Primeira linha: severidade e título curto, em negrito. Depois 1 a 3 frases: o problema, a
+regra violada com a fonte e a correção. O dev tem que conseguir agir sem abrir mais nada.
 
 ```markdown
-**Alta** — O tenant vem de `X-Franchise-Id`, que o cliente controla. `CLAUDE.md` (Multi-tenancy) exige a claim JWT validada `franchise_id`. Troque por `currentUser.FranchiseId`.
+**[Alta] Tenant lido do header em vez da claim**
+
+O tenant vem de `X-Franchise-Id`, que o cliente controla. `CLAUDE.md` (Multi-tenancy) exige a claim JWT validada `franchise_id`. Troque por `currentUser.FranchiseId`.
 ```
 
 Quando a correção é uma troca literal das linhas ancoradas, use o bloco de sugestão
 do GitHub — o dev aplica com um clique:
 
 ````markdown
-**Média** — `CancellationToken` não é repassado, a query continua rodando após o cliente cancelar. Propague até o EF:
+**[Média] `CancellationToken` não chega ao EF**
+
+A query continua rodando após o cliente cancelar. Propague o token:
 ```suggestion
         var items = await query.ToListAsync(cancellationToken);
 ```
 ````
 
-A sugestão substitui exatamente as linhas `start_line..line`; confira a indentação.
+A sugestão substitui exatamente as linhas `start_line..line`; confira a indentação e use
+só quando a correção é certa e sem decisão de design. Correção em várias linhas: ancore
+com `start_line` + `line`. A severidade é texto no título (o GitHub não tem selo para
+reviewer humano).
 Nada de elogio, "considere talvez", ou repetir o que o código faz.
 
 ## 3. Mensagem final do modo PR

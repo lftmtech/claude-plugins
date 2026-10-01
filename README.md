@@ -9,6 +9,8 @@ Code review no padrão LFTM, em dois modos:
 | `/lftm-review:pre-pr` | Revisão local da branch atual contra `develop`, incluindo mudanças não commitadas. Roda build, `dotnet format --verify-no-changes` e Architecture.Tests antes. `--rapido` pula os checks. |
 | `/lftm-review:review-prs [owner/repo \| nº]` | Revisa PRs abertos no GitHub com comentários inline, veredito e merge quando aprovado. |
 
+Para um PR específico ("revise o PR 175 e comente inline"), a revisão é **pontual**: só divergências contra o card e o contrato, comentários no formato `**[Alta] Título**` com bloco de sugestão quando a correção é certa, corpo curto e sem merge.
+
 Também funciona em linguagem natural ("revisa minhas mudanças", "posso abrir o PR?")
 ou por menção direta: `@agent-lftm-review:code-reviewer`.
 

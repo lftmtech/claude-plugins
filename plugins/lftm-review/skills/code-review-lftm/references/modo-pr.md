@@ -82,7 +82,7 @@ python3 <skill>/scripts/post_review.py review.json   # --dry-run para só valida
   "event": "REQUEST_CHANGES",
   "body": "<corpo com a marca na 1ª linha — formato-saida.md>",
   "comments": [
-    {"path": "src/Modules/Mappi/Features/GetX/GetXEndpoint.cs", "line": 27, "side": "RIGHT", "body": "**Média** — ..."}
+    {"path": "src/Modules/Mappi/Features/GetX/GetXEndpoint.cs", "line": 27, "side": "RIGHT", "body": "**[Média] Título curto**\n\n..."}
   ]
 }
 ```
@@ -107,6 +107,22 @@ gh pr merge $N -R "$REPO" --$MERGE_METHOD
 vários, `squash`. `mergeStateStatus` diferente de `CLEAN` → não force, não use
 `--admin`; reporte "aprovado, aguardando <motivo>".
 
-## 8. Mensagem final
+## 8. Revisão pontual
+
+Pedido sobre **um** PR com foco em divergências ("revise o PR 175", "comente inline e aprove se
+estiver ok"). Mesmo fluxo, com estas diferenças:
+
+- Sem fila: `pr_queue.py --pr N` só para obter `head_sha` e o `login`.
+- Spec primeiro: card do PR e o contrato que ele cita (`SKILL.md`, "ordem de autoridade").
+- **Corpo curto:** a marca `<!-- lftm-auto-review sha=... -->` e uma linha ("Divergências nos
+  comentários inline." ou "Sem divergências."). Sem overview, sem "Abertos" e sem esforço.
+- **Só divergência**, sem ponto positivo, mesmo quando a mudança resolve um desvio conhecido.
+- Evento por veredito: sem achado → `APPROVE`; só Média → `COMMENT`; Alta ou build/teste
+  vermelho → `REQUEST_CHANGES`. Se o pedido for "aprove se estiver ok", o `APPROVE` só sai
+  sem Alta nem Média.
+- **Sem merge**, a não ser que o pedido peça.
+- Vários PRs de um mesmo épico: confira o conflito entre eles (`checklist-dados-e-contrato.md`).
+
+## 9. Mensagem final
 
 Formato em `references/formato-saida.md`, seção "Mensagem final do modo PR".
