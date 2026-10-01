@@ -91,6 +91,9 @@ Sem achado, não crie comentário inline para preencher.
 
 ## 2. Comentário inline
 
+**Formato obrigatório** em toda review de PR (fila ou pontual). O `post_review.py` valida:
+a primeira linha casa `**[Alta|Média|Baixa] Título**` e o corpo do comentário não é vazio.
+
 Primeira linha: severidade e título curto, em negrito. Depois 1 a 3 frases: o problema, a
 regra violada com a fonte e a correção. O dev tem que conseguir agir sem abrir mais nada.
 

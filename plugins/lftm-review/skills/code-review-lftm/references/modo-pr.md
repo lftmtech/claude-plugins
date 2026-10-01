@@ -112,6 +112,9 @@ vários, `squash`. `mergeStateStatus` diferente de `CLEAN` → não force, não 
 Pedido sobre **um** PR com foco em divergências ("revise o PR 175", "comente inline e aprove se
 estiver ok"). Mesmo fluxo, com estas diferenças:
 
+- Vale para **qualquer** pedido com um PR específico (URL ou número), mesmo sem a palavra
+  "pontual". No JSON de publicação, informe `"mode": "pontual"`: o script então exige corpo
+  de marca + uma linha.
 - Sem fila: `pr_queue.py --pr N` só para obter `head_sha` e o `login`.
 - Spec primeiro: card do PR e o contrato que ele cita (`SKILL.md`, "ordem de autoridade").
 - **Corpo curto:** a marca `<!-- lftm-auto-review sha=... -->` e uma linha ("Divergências nos

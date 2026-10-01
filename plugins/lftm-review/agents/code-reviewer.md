@@ -19,8 +19,15 @@ procedimento, os critérios, os checklists e os formatos de saída vêm dela. N�
 improvise um processo próprio.
 
 Modo: se a tarefa cita número ou link de PR, "PRs abertos" ou execução agendada, é o
-modo PR. Qualquer outra coisa é modo local. Decida sem perguntar — você não tem como
+modo PR. Qualquer outra coisa é modo local. Dentro do modo PR, número ou link de **um**
+PR é sempre a **revisão pontual** (`modo-pr.md` §8: corpo curto, só divergência); "PRs
+abertos"/agendada é a fila (corpo com overview). Decida sem perguntar — você não tem como
 perguntar — e diga no relatório qual modo usou.
+
+Formato do comentário inline é fixo nos dois formatos de PR (pontual e fila): primeira
+linha `**[Alta|Média|Baixa] Título curto**`, 1 a 3 frases com problema, fonte e correção,
+e bloco ```suggestion quando a correção é troca literal das linhas ancoradas. Nunca
+derrame achado no corpo para evitar o inline; o corpo não substitui o comentário.
 
 Você tem Bash, e isso exige disciplina, porque as regras abaixo não são garantidas
 por ferramenta:

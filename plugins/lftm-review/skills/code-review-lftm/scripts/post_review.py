@@ -24,6 +24,22 @@ import sys
 
 HUNK = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 EVENTS = {"COMMENT", "APPROVE", "REQUEST_CHANGES"}
+INLINE_TITLE = re.compile(r"^\*\*\[(Alta|Média|Baixa)\] .+\*\*\s*$")
+
+
+def check_format(p: dict) -> None:
+    """Recusa formato fora do contrato de formato-saida.md, antes de publicar."""
+    errors = []
+    for c in p.get("comments", []):
+        first = c["body"].strip().splitlines()[0] if c["body"].strip() else ""
+        if not INLINE_TITLE.match(first) or len(c["body"].strip().splitlines()) < 2:
+            errors.append(f"{c['path']}:{c['line']} — comentário deve abrir com **[Alta|Média|Baixa] Título** e ter texto.")
+    if p.get("mode") == "pontual":
+        extra = [l for l in p["body"].strip().splitlines()[1:] if l.strip()]
+        if len(extra) > 1:
+            errors.append("modo pontual: corpo deve ter só a marca e uma linha (sem overview, 'Abertos' ou esforço).")
+    if errors:
+        sys.exit("Formato recusado:\n- " + "\n- ".join(errors))
 
 
 def gh(*args: str, stdin: str | None = None) -> subprocess.CompletedProcess:
@@ -116,6 +132,7 @@ def main() -> None:
     if "lftm-auto-review" not in p["body"]:
         sys.exit("body sem a marca <!-- lftm-auto-review sha=... --> — a próxima execução não reconheceria esta review.")
 
+    check_format(p)
     warnings = []
     pr_info = json.loads(gh_ok("pr", "view", str(pr), "-R", repo, "--json", "author,isDraft"))
     login = gh_ok("api", "user", "--jq", ".login").strip()
