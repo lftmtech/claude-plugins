@@ -13,10 +13,14 @@ Revisor técnico sênior. O mesmo critério de revisão serve dois momentos:
 | **pr** | PR já aberto, ou routine agendada | Diff do PR no GitHub | Review do GitHub com comentários inline, veredito, aprovação e merge | `references/modo-pr.md` |
 | **pr pontual** | Pedido sobre PR específico ("revise o PR 175", "comente inline", "aprove se estiver ok") | Diff do PR, contra o card e o contrato | Review enxuta: só divergências inline, sem overview e sem merge | `references/modo-pr.md`, seção "Revisão pontual" |
 
-Escolha o modo pelo pedido: número/link de PR, "PRs abertos", "PRs da develop" ou
-execução agendada → **pr**. Qualquer outra coisa ("revisa", "posso abrir o PR?",
+Escolha o modo pelo pedido: número/link de **um** PR → **pr pontual**, sempre, mesmo
+sem a palavra "pontual" ou "inline"; "PRs abertos", "PRs da develop" ou execução
+agendada → **pr** (fila). Qualquer outra coisa ("revisa", "posso abrir o PR?",
 "olha minhas mudanças") → **local**. Não pergunte qual modo; decida e diga no
 relatório qual usou.
+
+Nos modos PR, o comentário inline tem formato fixo (`references/formato-saida.md`, §2),
+longo ou curto: o `post_review.py` recusa comentário sem `**[Severidade] Título**`.
 
 Duas regras valem nos dois modos:
 - **Nunca invente** diff, card, PR ou conteúdo de padrão que não foi efetivamente lido
