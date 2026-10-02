@@ -1,0 +1,6 @@
+{
+  "name": "lftm-a11y",
+  "description": "Revisão de acessibilidade no padrão LFTM: audita uma tela React existente (código + navegador) contra os Padrões Imutáveis de Acessibilidade (WCAG 2.2 AA / ABNT NBR 17225) e devolve uma crítica com regra, evidência e correção.",
+  "version": "1.0.0",
+  "author": { "name": "LFTM Tech" }
+}
