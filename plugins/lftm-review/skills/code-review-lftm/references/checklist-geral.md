@@ -1,5 +1,7 @@
 # Checklist transversal — qualquer stack
 
+> Destilado de: Manual de Engenharia LFTM — índice (id 375586826) v2, Manual 3 (id 375062530) v2, Manual 4 (id 375455754) v2, Manual 5 (id 375488541) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
+
 Vale para todo PR. É o que distingue uma review útil de um linter caro: foco em
 comportamento e risco, não em forma.
 
@@ -11,8 +13,18 @@ comportamento e risco, não em forma.
   parcial, retry sem idempotência.
 - Concorrência: estado compartilhado mutável, `async void`, `.Result`/`.Wait()`,
   job Hangfire que pode rodar duas vezes sem guarda.
-- Dados: `UPDATE`/`DELETE` sem `WHERE` restritivo, SQL montado por concatenação,
-  N+1 dentro de loop, carga sem paginação em tabela que cresce.
+- Dados: `UPDATE`/`DELETE` sem `WHERE` restritivo, N+1 dentro de loop, carga sem
+  paginação em tabela que cresce.
+
+## Invariantes do Engineering Standard
+
+| Item | Nível | Fonte | Sev. |
+|---|---|---|---|
+| SQL sempre parametrizado — nada de concatenar entrada, inclusive Dapper e `FromSqlRaw` | MUST | Manual 5 — Invariantes; Manual 4 | Alta |
+| Autorização no backend: toda decisão de acesso no servidor; esconder botão no front não é controle | MUST | Manual 5 — Invariantes | Alta |
+| Nenhum segredo versionado (código, `appsettings*.json`, workflow, Bicep, PR, log) | MUST | Manual 5 — Invariantes | Alta |
+| Front decide por `code` do erro, nunca pela `message` | MUST | Manual 5 — mapa HTTP; Manual 3 | Alta |
+| Log sem PII nem segredo | MUST | Manual 5 — Logs estruturados | Alta |
 
 ## Segurança e compliance (afiliada BTG)
 
@@ -20,8 +32,8 @@ comportamento e risco, não em forma.
   teste, seed, fixture, log ou mensagem de erro → Alta. No comentário, descreva o tipo
   do dado e o arquivo; **não repita o valor**.
 - Log estruturado com payload inteiro de request/response que pode conter dado sensível.
-- Segredo, connection string ou token no código ou em `appsettings*.json` versionado —
-  deve vir de Key Vault / configuração do ambiente.
+- Segredo, connection string com senha ou token no código ou em `appsettings*.json`
+  versionado — o Key Vault é a fonte (Manual 5 — Configuração e segredos (MUST)).
 - Envio de dado de cliente para serviço externo não homologado (API de terceiro nova,
   telemetria nova com payload, LLM externo).
 - Endpoint ou função nova sem autenticação/autorização explícita.

@@ -1,6 +1,6 @@
 {
   "name": "lftm-review",
-  "description": "Code review no padrão LFTM: revisão local antes do PR e revisão de PRs abertos no GitHub, com CLAUDE.md, Padrões Imutáveis de contrato, Jira e checklist .NET.",
-  "version": "1.2.0",
+  "description": "Code review no padrão LFTM: revisão local antes do PR e revisão de PRs abertos no GitHub. Lê o Engineering Standard LFTM vivo do Confluence (Manual de Engenharia, Padrões de Contratos de API, Esteira de CI/CD, Versionamento de banco), CLAUDE.md, Jira e checklists por stack; severidade pelo nível MUST/SHOULD.",
+  "version": "1.3.0",
   "author": { "name": "LFTM Tech" }
 }

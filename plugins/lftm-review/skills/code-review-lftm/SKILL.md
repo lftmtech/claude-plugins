@@ -1,6 +1,6 @@
 ---
 name: code-review-lftm
-description: Code review no padrão LFTM Tech, em dois modos — local (antes de abrir o PR, sobre a branch atual contra develop, incluindo mudanças não commitadas) e PR (PRs abertos no GitHub, com review inline, veredito e merge). Lê os CLAUDE.md do repo, a página Confluence "Padrões Imutáveis dos Contratos de API", os cards Jira citados e o checklist do stack. Use sempre que pedirem code review, "revisa minhas mudanças", "posso abrir o PR?", revisão antes do PR, revisar PR aberto ou os PRs da develop, comentar inline e aprovar um PR específico, rodar a revisão diária de PRs, ou validar código contra os padrões do time — mesmo sem dizer "code review".
+description: Code review no padrão LFTM Tech, em dois modos — local (antes de abrir o PR, sobre a branch atual contra develop, incluindo mudanças não commitadas) e PR (PRs abertos no GitHub, com review inline, veredito e merge). Lê os CLAUDE.md do repo, o Engineering Standard LFTM v4.1 publicado no Confluence (Manual de Engenharia LFTM, Padrões de Contratos de API, Esteira de CI/CD, Versionamento de banco) nas páginas das áreas que o diff toca, os cards Jira citados e o checklist do stack; a severidade vem do nível normativo (MUST/SHOULD). Use sempre que pedirem code review, "revisa minhas mudanças", "posso abrir o PR?", revisão antes do PR, revisar PR aberto ou os PRs da develop, comentar inline e aprovar um PR específico, rodar a revisão diária de PRs, ou validar código contra os padrões do time — mesmo sem dizer "code review".
 ---
 
 # Code Review — LFTM
@@ -36,9 +36,11 @@ Duas regras valem nos dois modos:
 | Passo a passo do modo local | `references/modo-local.md` |
 | Passo a passo do modo PR (fila, publicação, merge) | `references/modo-pr.md` |
 | Config do repo (`.claude/code-review.md`), defaults, detecção de stack | `references/config-repo.md` |
-| Checklist .NET (slice CQRS, endpoints, cache, deps banidas, multi-tenancy) | `references/checklist-dotnet-lftm.md` |
+| Checklist .NET (slice CQRS, endpoints, status HTTP, config × segredo, dados, stack fora do default) | `references/checklist-dotnet-lftm.md` |
 | Critérios transversais (correção, segurança, dado de cliente, Python) | `references/checklist-geral.md` |
-| Aderência ao contrato, persistência, scripts SQL, ausente/nulo, caminhos afetados, escopo | `references/checklist-dados-e-contrato.md` |
+| Aderência ao contrato, envelope de erro, migrations, scripts SQL, ausente/nulo, caminhos afetados, escopo | `references/checklist-dados-e-contrato.md` |
+| Workflows do GitHub Actions, Bicep, Dockerfile, supply chain | `references/checklist-esteira-infra.md` |
+| Front Next/React: runtime config, erro por `code`, testes | `references/checklist-frontend.md` |
 | Formato do relatório, do corpo da review e do comentário inline | `references/formato-saida.md` |
 | Config pronta do `hub-core` para commitar no repo | `assets/code-review.hub-core.md` |
 
@@ -52,8 +54,15 @@ Cheque no início e guarde o resultado para o relatório:
 - **Git** — obrigatório nos dois modos.
 - **GitHub** — `gh auth status`. Obrigatório no modo PR. No modo local é opcional
   (só para ler padrões de um repo remoto).
-- **Atlassian** — ferramentas MCP do Atlassian (Rovo ou MCP) para Confluence e Jira em
-  `lftmtech.atlassian.net`. Sem elas, siga e sinalize o que ficou de fora.
+- **Atlassian** — Confluence e Jira em `lftmtech.atlassian.net`. Use o primeiro que
+  existir, sem fixar um nome de ferramenta:
+  1. MCP empacotado no plugin (`mcp__plugin_lftm-review_atlassian__*`, Rovo MCP v2:
+     `listConfluenceContentVersions`, `diffConfluenceContentVersions`,
+     `getConfluenceContent`; outras ferramentas a v2 descobre sob demanda);
+  2. conector do claude.ai (`mcp__claude_ai_Atlassian__*`, ex.: `getConfluencePage`);
+  3. `twg confluence content get <id> --detail full --format md`;
+  4. cache local (checklists em `references/`).
+  Sem os três primeiros, siga com o cache e sinalize o que ficou de fora.
 
 ## Configuração do repo
 
@@ -68,17 +77,95 @@ de `references/config-repo.md`.
    no escopo do PR, acima do PRD quando divergem.
 1. `CLAUDE.md` da raiz + sub-docs cujo diretório contém algum arquivo alterado,
    lidos da base.
-2. Páginas Confluence da config (default: Padrões Imutáveis dos Contratos de API,
-   page id `267583489`) — aplique quando o diff tocar contrato de API: endpoint, DTO
-   em `*.Contracts`, OpenAPI, rota, status code ou envelope de erro.
-3. `references/checklist-dotnet-lftm.md` para repo .NET; `references/checklist-geral.md` e
-   `references/checklist-dados-e-contrato.md` sempre.
-4. **Desvios conhecidos** da config: não reporte, a menos que a mudança piore o desvio
-   ou o introduza em código novo. Se a mudança resolve um deles, registre como ponto
+2. **Engineering Standard (DSP)** — as páginas das áreas tocadas (seção abaixo), ou as
+   `confluence_pages` da config.
+3. Checklists em `references/` (cache destilado das páginas): `checklist-geral.md` e
+   `checklist-dados-e-contrato.md` sempre; `checklist-dotnet-lftm.md`,
+   `checklist-frontend.md` e `checklist-esteira-infra.md` conforme a área.
+4. **Desvios conhecidos** — os da config **e** os registrados como "Situação atual"
+   nas páginas do Standard: não reporte, a menos que a mudança piore o desvio ou o
+   introduza em código novo. Se a mudança resolve um deles, registre como ponto
    positivo.
 
 Se a mudança altera um `CLAUDE.md` ou a config de review, revise isso como qualquer
 outro arquivo, mas avalie o resto pela versão da base.
+
+## Engineering Standard (DSP)
+
+Fonte de padrão: **Engineering Standard LFTM v4.1**, espaço DSP › Padrões. Base das URLs:
+`https://lftmtech.atlassian.net/wiki/spaces/DSP/pages/<id>`.
+
+| Área tocada pelo diff | Página a ler (id) |
+|---|---|
+| Sempre (níveis e processo de exceção) | Manual de Engenharia LFTM — índice (`375586826`) |
+| `.github/workflows/**`, `infra/**/*.bicep`, `*.bicepparam`, `Dockerfile*`, `.trivyignore*`, `dependabot.yml` | Esteira de CI/CD (`374571009`); Manual 7 (`375455775`) se toca ruleset/`ci-ok` |
+| `**/Migrations/**`, `*.sql`, `DbContext`, configuração de entidade | Versionamento de banco (`375062553`) + Manual 4 — Dados (`375455754`) |
+| Endpoint, `*.Contracts`, `contracts/openapi.yaml`, rota, status code, envelope de erro | Padrões de Contratos de API — vigente (`267583489`, antes «Padrões Imutáveis dos Contratos de API»; mesmo id) + Manual 5 (`375488541`) |
+| Código .NET (camadas, módulos, handlers, config) | Manual 1 — Arquitetura (`375554050`) + Manual 2 — .NET (`375357451`) |
+| Front Next/React, BFF | Manual 3 — Frontend/BFF (`375062530`) |
+| Testes (back ou front) | Manual 6 — Testes (`375652353`) |
+| PR, branch, ruleset, `CODEOWNERS` | Manual 7 — Git/PR/Review (`375455775`) |
+| Serviço novo, prontidão, criticidade | Manual 8 — Entrega e Prontidão (`375455796`) |
+| Scaffold do `lftm-cli` | Manual 9 (`375455824`) |
+
+**Frescor — obrigatório, uma vez por execução (não por PR), só para as páginas das
+áreas tocadas.** Cada checklist traz o carimbo `Destilado de: <Página> (id <id>) v<N>`.
+1. `listConfluenceContentVersions` da página (barato).
+2. Versão mais nova == carimbo → use o checklist.
+3. Mais nova → `diffConfluenceContentVersions` do carimbo até a atual e aplique o diff
+   por cima do checklist (o diff manda). No fim do relatório:
+   `checklist desatualizado: <página> v<carimbo> → v<atual>`.
+4. Leia a página inteira (`getConfluenceContent` ou equivalente) só se o diff não
+   bastar ou se a página não tiver carimbo.
+5. **Contratos** é grande: busque só as regras relevantes (cabeçalho `### <n>.` da
+   R<n>) em vez de carregar ou citar a página inteira.
+
+Sem ferramenta de versões (conector claude.ai ou `twg`), leia a página das áreas
+tocadas e compare com o checklist.
+- A proposta v4.1 de contratos (`375062622`, filha do vigente, aguardando aprovação do
+  owner João Sousa) **não** é norma: o vigente `267583489` manda. Regra que só existe na
+  proposta vira no máximo **Baixa**, citando "(proposta v4.1, aguardando aprovação)".
+  Regra que a proposta numera mas que o Manual (5, 7) ou a Esteira já publicam vale pelo
+  nível dessas páginas.
+- **Página viva × checklist:** se divergirem, vale a página; o relatório registra
+  `checklist desatualizado: <página> v<carimbo> → v<atual>` (ou `<item>`) numa linha
+  final, para alguém atualizar o plugin.
+- **Sem acesso ao Confluence:** use os checklists e diga no topo do relatório "padrão
+  lido do cache local de 2026-10-02".
+
+### Nível normativo → severidade
+
+| Situação | Sev. |
+|---|---|
+| Violação de **MUST** sem EXCEPTION registrada | Alta |
+| **Supressão de gate** sem EXCEPTION formal válida: entrada nova no `BannedSymbols.txt` (ou remoção de entrada), `.trivyignore`/`.trivyignore.yaml`, `#pragma warning disable`/`NoWarn` de analyzer | Alta |
+| Desvio de **SHOULD** sem justificativa no PR ou em ADR | Média |
+| EXCEPTION vencida (`reviewBy`/`expired_at` no passado) ou incompleta | Média |
+| Desvio de **SHOULD** com justificativa registrada | não é achado |
+| **MAY** | nunca é achado |
+| Regra só da proposta de contratos v4.1 | no máximo Baixa |
+
+**Como verificar EXCEPTION:**
+- Contrato: `x-lftm-exception` na operação ou no schema, com os 9 campos `rules`,
+  `reason`, `alternativesConsidered`, `impact`, `owner`, `createdAt`, `approvedBy`,
+  `reviewBy`, `removalCondition`, e `reviewBy` não vencido.
+- Arquitetural: ADR em `docs/adr/` com os mesmos campos.
+- Demais (teste, CI, convenção): seção "Exceções" do README ou ADR.
+- `.trivyignore.yaml`: `id`, `expired_at` e `statement` com motivo e `owner=`.
+
+**Quem aprova:** desvio de MUST = Tech Lead + owner da norma (+ Segurança/Compliance
+quando envolve segurança, privacidade, autenticação/autorização, dado regulatório ou
+dinheiro). Desvio de SHOULD = Code Owner ou Tech Lead, no PR. Quem aprova a EXCEPTION
+de gate SHOULD (ex.: `BannedSymbols.txt`) está em aberto no Manual: não invente
+aprovador; cobre só a EXCEPTION com os campos completos.
+
+### Citação da fonte
+
+Todo achado de padrão do Standard cita `<Página> <regra/seção> (<NÍVEL>)`, ex.:
+`Padrões de Contratos R31 (MUST)`, `Esteira §10 (MUST)`, `Manual 4 — Migrations (MUST)`,
+`Manual 5 — Envelope de erro (MUST)`. Achado vindo do `CLAUDE.md` cita
+`CLAUDE.md (<seção>)`; item de checklist sem página por trás cita `checklist <stack>`.
+Nunca atribua a uma página regra que você não leu nela.
 
 ## Jira
 
@@ -98,19 +185,22 @@ fez algo marcado como fora do escopo. Card inacessível: siga e registre.
 
 ## O que é achado
 
-É achado algo que quebra comportamento, viola um padrão lido acima (cite a fonte) ou
+É achado algo que quebra comportamento, viola um padrão lido acima (cite a fonte no
+formato da seção "Citação da fonte") ou
 cria risco concreto: segurança, dado de cliente, tenant, perda de dado ou custo.
 Opinião de estilo sem padrão escrito não é achado. Não repita o que build, format,
 analyzers, Ruff, Mypy, Sonar ou CodeRabbit já apontam; o valor está no que ferramenta
 estática não pega (contrato, arquitetura, regra de negócio, tenant, concorrência,
 cache, aderência ao card).
 
-- **Alta** — bug, vazamento de tenant ou dado sensível, segredo, dependência banida,
-  tipo de Domain/Application na fronteira da API, quebra de contrato imutável, build
-  ou teste falhando.
-- **Média** — violação de padrão sem risco imediato: slice CQRS incompleta, erro fora
-  do catálogo, `CancellationToken` não propagado, metadados de endpoint faltando.
-- **Baixa** — melhoria pontual com ganho claro.
+- **Alta** — bug, vazamento de tenant ou dado sensível, segredo versionado, violação
+  de MUST (ex.: rota sem `RequireAuthorization`, `Migrate()` no startup, breaking change
+  silencioso de contrato, entidade de Domain na fronteira da API), supressão de gate sem
+  EXCEPTION (ex.: remover entrada do `BannedSymbols.txt`), build ou teste falhando.
+- **Média** — desvio de SHOULD sem justificativa (ex.: biblioteca fora do default sem
+  justificativa no PR, slice CQRS incompleta, metadados de endpoint faltando),
+  EXCEPTION vencida ou incompleta, `CancellationToken` não propagado.
+- **Baixa** — melhoria pontual com ganho claro; regra só da proposta v4.1 de contratos.
 
 **Dado de cliente** (CPF, patrimônio, carteira, dado bancário) em código, fixture,
 seed ou log é Alta. Descreva o problema **sem repetir o valor**.

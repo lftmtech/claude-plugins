@@ -14,9 +14,8 @@ ausente cai no default.
 ---
 base_branch: develop
 jira_prefixes: [PLAT, SPRJ]
-confluence_pages:
-  - https://lftmtech.atlassian.net/wiki/spaces/DSP/pages/267583489/Padr+es+Imut+veis+dos+Contratos+de+API
-checklists: [dotnet]
+# confluence_pages: omita para usar o Engineering Standard (mapa por área do SKILL.md)
+checklists: [dotnet, esteira]
 exclude_paths: ["**/Migrations/**", "**/*.Designer.cs", "**/packages.lock.json"]
 auto_merge: true
 merge_method: squash
@@ -38,8 +37,8 @@ test_command: dotnet test tests/Hub.Architecture.Tests -c Release --no-build
 |---|---|---|
 | `base_branch` | `develop` | Base dos PRs revisados e branch de onde se lê `CLAUDE.md`/config |
 | `jira_prefixes` | `[PLAT, SPRJ]` | Prefixos de card buscados em título, branch, corpo e commits |
-| `confluence_pages` | Padrões Imutáveis dos Contratos de API (id `267583489`) | Páginas lidas uma vez por execução; aplicadas quando o diff toca contrato |
-| `checklists` | detectado (abaixo) | `dotnet` → `checklist-dotnet-lftm.md`; `checklist-geral.md` vale sempre |
+| `confluence_pages` | Engineering Standard: páginas pelo mapa "área tocada → página" do SKILL.md (Manual de Engenharia LFTM, Padrões de Contratos de API vigente `267583489`, Esteira de CI/CD, Versionamento de banco) | Sobrescreve o mapa: a lista informada substitui o default. Lidas uma vez por execução, com o fluxo de frescor do SKILL.md |
+| `checklists` | detectado (abaixo) | `dotnet` → `checklist-dotnet-lftm.md`; `frontend` → `checklist-frontend.md`; `esteira` → `checklist-esteira-infra.md`; `checklist-geral.md` e `checklist-dados-e-contrato.md` valem sempre |
 | `exclude_paths` | migrações EF Core, `*.Designer.cs`, lockfiles | Globs sem comentário inline |
 | `auto_merge` | `true` | Após `APPROVE`, completa o PR se `mergeStateStatus == CLEAN` |
 | `merge_method` | único habilitado no repo; vários → `squash` | `merge`, `squash` ou `rebase` |
@@ -56,7 +55,13 @@ o aceite final; a skill então aprova e reporta "pronto para merge".
 - `pyproject.toml`, `requirements*.txt` ou `setup.cfg` → só `checklist-geral.md`
   (seção Python). Não existe checklist Python dedicado ainda; o `CLAUDE.md` do repo é
   a fonte principal.
+- `package.json` com `next` ou `react` nas dependências → `frontend`.
+- `.github/workflows/**` ou `infra/**` (também `*.bicepparam`, `Dockerfile*`,
+  `.trivyignore*`) alterados no diff → `esteira`.
 - Repo misto → aplique cada checklist só aos arquivos do seu stack.
+
+O `local_context.py` só devolve `stack` (`dotnet`/`python`): `frontend` e `esteira` você
+deriva de `files[]` (caminhos) e do `package.json` da base.
 
 Para listar a raiz da base sem checkout:
 `gh api "repos/$REPO/contents?ref=$BASE" --jq '.[].name'`.
