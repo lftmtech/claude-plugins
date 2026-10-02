@@ -10,6 +10,12 @@
       "source": "./plugins/lftm-review",
       "description": "Code review LFTM — local (pré-PR) e de PRs abertos no GitHub.",
       "version": "1.1.0"
+    },
+    {
+      "name": "lftm-a11y",
+      "source": "./plugins/lftm-a11y",
+      "description": "Auditoria de acessibilidade de telas React contra os Padrões Imutáveis de Acessibilidade LFTM (WCAG 2.2 AA / NBR 17225).",
+      "version": "1.0.0"
     }
   ]
 }
