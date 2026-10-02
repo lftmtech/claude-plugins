@@ -24,7 +24,7 @@ Checks: build ✅ · format ✅ · Architecture.Tests ✅
 
 ### Média
 - `src/Modules/Mappi/Features/GetPositions/GetPositionsHandler.cs:41` — `CancellationToken` não chega ao `ToListAsync`; a query segue rodando após o cliente cancelar (checklist .NET, Slice CQRS). Passe `cancellationToken` para `ToListAsync`.
-- `src/Modules/Mappi/Features/GetPositions/GetPositionsEndpoint.cs:18` — faltam `WithSummary` e `Produces` dos erros do catálogo (CLAUDE.md, Endpoints). Adicione `.WithSummary(...)` e `.ProducesProblem(404)`.
+- `src/Modules/Mappi/Features/GetPositions/GetPositionsEndpoint.cs:18` — faltam `WithSummary` e `Produces` dos erros do catálogo (Manual 2 — Endpoints (SHOULD)), sem justificativa no PR. Adicione `.WithSummary(...)` e `.ProducesProblem(404)`.
 
 ### Baixa
 - `src/Modules/Mappi/Features/GetPositions/PositionDto.cs:5` — record não `sealed`.
@@ -33,7 +33,7 @@ Checks: build ✅ · format ✅ · Architecture.Tests ✅
 Critérios de aceite 1 e 2 cobertos. O critério 3 (filtro por data de referência) não aparece na mudança.
 
 ### Não verificado
-- Confluence inacessível: contrato de API não conferido contra os Padrões Imutáveis.
+- Confluence inacessível: padrão lido do cache local de 2026-10-02 (checklists do plugin).
 ```
 
 Regras:
@@ -46,6 +46,8 @@ Regras:
   executado e o motivo). Esta seção nunca é omitida quando há algo nela.
 - Untracked que parece não pertencer à mudança entra como achado Baixa ("não vá para o
   PR se não for intencional").
+- Página mais nova que o carimbo do checklist: última linha
+  `checklist desatualizado: <página> v<carimbo> → v<atual>`.
 
 ## 1. Corpo da review (`body`)
 
@@ -68,7 +70,7 @@ Esforço de review: Lite · Achados: 1 Alta, 2 Média
 **Resolvidos desde a última review (1)**
 - Paginação manual com `Skip`/`Take`
 
-<Fontes não lidas, se houver: "Confluence inacessível — contrato de API não verificado.">
+<Fontes não lidas, se houver: "Confluence inacessível — padrão lido do cache local de 2026-10-02.">
 ```
 
 Status e esforço seguem as definições do topo deste arquivo; no modo PR os rótulos
@@ -97,10 +99,15 @@ a primeira linha casa `**[Alta|Média|Baixa] Título**` e o corpo do comentário
 Primeira linha: severidade e título curto, em negrito. Depois 1 a 3 frases: o problema, a
 regra violada com a fonte e a correção. O dev tem que conseguir agir sem abrir mais nada.
 
+A **fonte** de achado de padrão do Engineering Standard é `<Página> <regra/seção> (<NÍVEL>)`:
+`Padrões de Contratos R31 (MUST)`, `Esteira §10 (MUST)`, `Manual 4 — Migrations (MUST)`.
+Regra só da proposta de contratos: `R26 (proposta v4.1, aguardando aprovação)`, no máximo
+Baixa. Achado do `CLAUDE.md` cita `CLAUDE.md (<seção>)`.
+
 ```markdown
 **[Alta] Tenant lido do header em vez da claim**
 
-O tenant vem de `X-Franchise-Id`, que o cliente controla. `CLAUDE.md` (Multi-tenancy) exige a claim JWT validada `franchise_id`. Troque por `currentUser.FranchiseId`.
+O tenant vem de `X-Franchise-Id`, que o cliente controla. Manual 4 — Tenant (MUST) e `CLAUDE.md` (Multi-tenancy) exigem a claim JWT validada `franchise_id`. Troque por `currentUser.FranchiseId`.
 ```
 
 Quando a correção é uma troca literal das linhas ancoradas, use o bloco de sugestão
@@ -126,7 +133,7 @@ Nada de elogio, "considere talvez", ou repetir o que o código faz.
 Ordem fixa: acesso → vereditos → detalhe.
 
 ```markdown
-⚠️ Confluence inacessível (conector Atlassian não autenticado): os PRs foram revisados sem os Padrões Imutáveis dos Contratos de API.
+⚠️ Confluence inacessível (conector Atlassian não autenticado): padrão lido do cache local de 2026-10-02.
 
 ## 🔴 #128 reprovar · 🟡 #131 corrigir · 🟢 #132 aprovado e mergeado
 

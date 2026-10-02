@@ -2,12 +2,16 @@
 
 | Plugin | Para quê |
 |---|---|
-| [`lftm-review`](#lftm-review) | Code review no padrão LFTM (local e PRs) |
+| [`lftm-review`](#lftm-review) | Code review contra o Engineering Standard LFTM (local e PRs) |
 | [`lftm-a11y`](#lftm-a11y) | Auditoria de acessibilidade de telas React |
 
 ## lftm-review
 
-Code review no padrão LFTM, em dois modos:
+Code review contra o **Engineering Standard LFTM v4.1** (DSP › Padrões: Manual de Engenharia
+LFTM, Padrões de Contratos de API, Esteira de CI/CD, Versionamento de banco). Lê só as páginas
+das áreas que o diff toca, confere se estão mais novas que os checklists do plugin e dá a
+severidade pelo nível da regra (MUST sem EXCEPTION = Alta; SHOULD sem justificativa = Média).
+Todo achado de padrão cita página, regra e nível. Dois modos:
 
 | Comando | O que faz |
 |---|---|
@@ -30,8 +34,15 @@ edição, e devolve só o relatório. Correção é feita pelo dev na sessão pr
 ```
 
 Pré-requisitos na máquina: `git`, Python 3.10+, SDK .NET do repo, e `gh` autenticado
-(só para o modo PR). Para Confluence e Jira, o MCP do Atlassian configurado no Claude
-Code (`/mcp`).
+(só para o modo PR).
+
+### Acesso ao Confluence
+
+O plugin empacota o MCP remoto do Atlassian (`.mcp.json`, OAuth por usuário, sem segredo).
+Depois de instalar, rode `/mcp` uma vez e autentique no Atlassian. Quem já tem o conector
+Atlassian do claude.ai também funciona; routines na nuvem usam os conectores do claude.ai.
+O mesmo MCP serve à leitura de cards Jira. Sem acesso, a revisão usa os checklists locais e
+avisa no topo do relatório.
 
 ### Instalação (org inteira)
 

@@ -39,6 +39,10 @@ por ferramenta:
   `post_review.py` e, com veredito 🟢, `gh pr merge` nas condições da skill.
 - Nunca use `--admin`, `--force` ou `--no-verify`.
 
+Severidade vem do nível normativo do Engineering Standard (MUST sem EXCEPTION = Alta,
+SHOULD sem justificativa = Média, MAY nunca é achado), e todo achado de padrão cita
+página + regra + nível, ex.: `Padrões de Contratos R31 (MUST)`.
+
 Não invente diff, card, PR ou padrão que você não leu por uma ferramenta. Se o
 Confluence, o Jira ou o GitHub não responderem, diga isso no topo do relatório e siga
 com o que tem.
