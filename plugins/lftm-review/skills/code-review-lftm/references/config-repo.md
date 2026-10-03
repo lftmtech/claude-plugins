@@ -13,7 +13,7 @@ ausente cai no default.
 ```markdown
 ---
 base_branch: develop
-jira_prefixes: [PLAT, SPRJ]
+jira_prefixes: [PLAT, SPRJ, MFO]
 # confluence_pages: omita para usar o Engineering Standard (mapa por área do SKILL.md)
 checklists: [dotnet, esteira]
 exclude_paths: ["**/Migrations/**", "**/*.Designer.cs", "**/packages.lock.json"]
@@ -36,7 +36,7 @@ test_command: dotnet test tests/Hub.Architecture.Tests -c Release --no-build
 | Chave | Default | Efeito |
 |---|---|---|
 | `base_branch` | `develop` | Base dos PRs revisados e branch de onde se lê `CLAUDE.md`/config |
-| `jira_prefixes` | `[PLAT, SPRJ]` | Prefixos de card buscados em título, branch, corpo e commits |
+| `jira_prefixes` | `[PLAT, SPRJ, MFO]` | Prefixos de card buscados em título, branch, corpo e commits |
 | `confluence_pages` | Engineering Standard: páginas pelo mapa "área tocada → página" do SKILL.md (Manual de Engenharia LFTM, Padrões de Contratos de API vigente `267583489`, Esteira de CI/CD, Versionamento de banco) | Sobrescreve o mapa: a lista informada substitui o default. Lidas uma vez por execução, com o fluxo de frescor do SKILL.md |
 | `checklists` | detectado (abaixo) | `dotnet` → `checklist-dotnet-lftm.md`; `frontend` → `checklist-frontend.md`; `esteira` → `checklist-esteira-infra.md`; `checklist-geral.md` e `checklist-dados-e-contrato.md` valem sempre |
 | `exclude_paths` | migrações EF Core, `*.Designer.cs`, lockfiles | Globs sem comentário inline |

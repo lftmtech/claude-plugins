@@ -98,6 +98,8 @@ Fonte de padrão: **Engineering Standard LFTM v4.1**, espaço DSP › Padrões. 
 | Área tocada pelo diff | Página a ler (id) |
 |---|---|
 | Sempre (níveis e processo de exceção) | Manual de Engenharia LFTM — índice (`375586826`) |
+| Sempre (checklist de code review) | Manual 7 — Git/PR/Review (`375455775`), seção "Checklist de code review" |
+| **Mudança sensível**: autenticação, autorização, dinheiro, dado pessoal, upload, integração externa, multi-tenancy, execução assíncrona, webhook, função administrativa, exportação de dados | Manual 8 §6 — Security by design (`375455796`): conferir se o card ou um ADR registra o threat modeling leve (SHOULD) e aplicar o checklist OWASP API Top 10 |
 | `.github/workflows/**`, `infra/**/*.bicep`, `*.bicepparam`, `Dockerfile*`, `.trivyignore*`, `dependabot.yml` | Esteira de CI/CD (`374571009`); Manual 7 (`375455775`) se toca ruleset/`ci-ok` |
 | `**/Migrations/**`, `*.sql`, `DbContext`, configuração de entidade | Versionamento de banco (`375062553`) + Manual 4 — Dados (`375455754`) |
 | Endpoint, `*.Contracts`, `contracts/openapi.yaml`, rota, status code, envelope de erro | Padrões de Contratos de API — vigente (`267583489`, antes «Padrões Imutáveis dos Contratos de API»; mesmo id) + Manual 5 (`375488541`) |
@@ -119,6 +121,11 @@ Fonte de padrão: **Engineering Standard LFTM v4.1**, espaço DSP › Padrões. 
    bastar ou se a página não tiver carimbo.
 5. **Contratos** é grande: busque só as regras relevantes (cabeçalho `### <n>.` da
    R<n>) em vez de carregar ou citar a página inteira.
+
+No MCP do plugin (Rovo v2), `listConfluenceContentVersions` e `diffConfluenceContentVersions` **não** são
+ferramentas primárias: rode `discover` com o objetivo ("list Confluence content versions") e execute o nome
+retornado com `executeRead({ name, cloudId, inputs })` (cloudId de `getAccessibleAtlassianResources`, uma vez).
+Live doc também tem versões nessa API (o vigente de contratos estava em v21; o `twg` mostra outra numeração).
 
 Sem ferramenta de versões (conector claude.ai ou `twg`), leia a página das áreas
 tocadas e compare com o checklist.
@@ -169,7 +176,7 @@ Nunca atribua a uma página regra que você não leu nela.
 
 ## Jira
 
-Procure chaves com os prefixos da config (default `PLAT-`, `SPRJ-`) na branch, nos
+Procure chaves com os prefixos da config (default `PLAT-`, `SPRJ-`, `MFO-`) na branch, nos
 commits e, no modo PR, no título e no corpo. Consulte até 5 cards e use descrição,
 critérios de aceite e spec (SDD) para avaliar se a mudança entrega o combinado e se
 fez algo marcado como fora do escopo. Card inacessível: siga e registre.

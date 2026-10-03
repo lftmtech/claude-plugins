@@ -1,6 +1,6 @@
 ---
 base_branch: develop
-jira_prefixes: [PLAT, SPRJ]
+jira_prefixes: [PLAT, SPRJ, MFO]
 checklists: [dotnet, esteira]
 exclude_paths: ["**/Migrations/**", "**/*.Designer.cs", "**/packages.lock.json"]
 auto_merge: true

@@ -1,6 +1,6 @@
 # Checklist — dados, contrato e escopo
 
-> Destilado de: Padrões de Contratos de API vigente (id 267583489) v1, proposta v4.1 (id 375062622) v2, Manual 4 (id 375455754) v2, Manual 5 (id 375488541) v2, Manual 7 (id 375455775) v2, Versionamento de banco (id 375062553) v2, Esteira (id 374571009) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
+> Destilado de: Padrões de Contratos de API vigente (id 267583489) v21, proposta v4.1 (id 375062622) v2, Manual 4 (id 375455754) v2, Manual 5 (id 375488541) v2, Manual 7 (id 375455775) v2, Versionamento de banco (id 375062553) v2, Esteira (id 374571009) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
 
 Critérios que linter e testes de unidade raramente pegam. Valem para qualquer stack e
 são o mínimo de toda revisão de PR que toca persistência, contrato ou migração.

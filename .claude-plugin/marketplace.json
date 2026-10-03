@@ -9,7 +9,7 @@
       "name": "lftm-review",
       "source": "./plugins/lftm-review",
       "description": "Code review LFTM — local (pré-PR) e de PRs abertos no GitHub, contra o Engineering Standard LFTM do Confluence.",
-      "version": "1.3.0"
+      "version": "1.3.1"
     },
     {
       "name": "lftm-a11y",
