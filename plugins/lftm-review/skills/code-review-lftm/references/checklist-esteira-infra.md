@@ -1,6 +1,6 @@
 # Checklist — esteira e infra
 
-> Destilado de: Esteira de CI/CD (id 374571009) v2, Manual 1 (id 375554050) v2, Manual 7 (id 375455775) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
+> Destilado de: Esteira de CI/CD (id 374571009) v3, Manual 1 (id 375554050) v3, Manual 7 (id 375455775) v3 em 2026-10-05. Se a página estiver mais nova que isto, a página manda.
 
 Aplique quando o diff tocar `.github/workflows/**`, `infra/**`, `*.bicepparam`,
 `Dockerfile*`, `.trivyignore*` ou `dependabot.yml`. A "Situação atual por repo" (Esteira

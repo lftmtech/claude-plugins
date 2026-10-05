@@ -1,15 +1,15 @@
 # Checklist — dados, contrato e escopo
 
-> Destilado de: Padrões de Contratos de API vigente (id 267583489) v21, proposta v4.1 (id 375062622) v2, Manual 4 (id 375455754) v2, Manual 5 (id 375488541) v2, Manual 7 (id 375455775) v2, Versionamento de banco (id 375062553) v2, Esteira (id 374571009) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
+> Destilado de: Padrões de Contratos de API (id 267583489) v4.1 de 2026-10-05, Manual 4 (id 375455754) v3, Manual 5 (id 375488541) v3, Manual 7 (id 375455775) v3, Versionamento de banco (id 375062553) v3, Esteira (id 374571009) v3 em 2026-10-05. Se a página estiver mais nova que isto, a página manda.
 
 Critérios que linter e testes de unidade raramente pegam. Valem para qualquer stack e
 são o mínimo de toda revisão de PR que toca persistência, contrato ou migração.
 Cada item vira achado só com divergência verificada; o que está certo não é comentado.
 
-**Contrato: o vigente 267583489 manda.** Regra marcada "proposta" só existe na proposta
-v4.1 (aguardando aprovação do João Sousa): no máximo **Baixa**, citando "(proposta v4.1,
-aguardando aprovação)". Onde o Manual ou a Esteira já publicam a regra, vale o nível
-dessas páginas, e a fonte primária é a página publicada (`Manual 5 — Envelope (MUST) · R29`).
+**Contrato: a página `267583489` (v4.1, 2026-10-05) manda**, com o nível que cada `R<n>`
+declara. Onde o Manual ou a Esteira repetem a regra, cite as duas fontes
+(`Manual 5 — Envelope (MUST) · R29`); se os níveis divergirem, vale a R<n> e o relatório
+registra a divergência.
 
 ## Aderência à spec
 Spec = o contrato citado no card ou no PR (OpenAPI, página Confluence), depois o PRD e
@@ -29,9 +29,9 @@ as decisões registradas. Confira:
 | Breaking change nunca silencioso: reflete no `openapi.yaml` e é sinalizado | MUST | Manual 7 — Erros e contrato · R39 | Alta |
 | `contracts/openapi.yaml` no repo é a fonte; Spectral + `oasdiff breaking` (+ drift do documento gerado) rodam como `needs` do `ci-ok` | SHOULD (gate default); `ci-ok` único = MUST | Esteira §4 e §12 · R34/R36 | Média |
 | `traceId` = `Activity.Current.TraceId` (W3C) | MUST | Manual 5 — Rastreamento · R42 | Alta |
-| Data de calendário como `yyyy-MM-dd` | MUST | Contratos vigente R15 | Alta |
-| Data de calendário com `type: string, format: date` no OpenAPI; `date-time` só com hora/fuso | — | R15 (proposta v4.1, aguardando aprovação) | Baixa |
-| `meta` sempre objeto: `{}` quando vazio, nunca `null` | — | R25/R26 (proposta v4.1, aguardando aprovação) | Baixa |
+| Data de calendário como `yyyy-MM-dd` (`DateOnly`) | MUST | R15 | Alta |
+| Data de calendário com `type: string, format: date` no OpenAPI; `date-time` só com hora/fuso | MUST | R15 | Alta |
+| `meta` sempre objeto: `{}` quando vazio, nunca `null` | MUST | R26 (e R25 para `meta` de paginação) | Alta |
 | Contrato com `x-lftm-exception` sem os 9 campos ou com `reviewBy` vencido | EXCEPTION | Manual — Processo de exceção | Média |
 
 ## Persistência

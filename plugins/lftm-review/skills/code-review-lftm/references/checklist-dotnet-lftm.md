@@ -1,6 +1,6 @@
 # Checklist .NET — padrão LFTM
 
-> Destilado de: Manual 1 (id 375554050) v2, Manual 2 (id 375357451) v2, Manual 4 (id 375455754) v2, Manual 5 (id 375488541) v2, Manual 6 (id 375652353) v2, Manual 7 (id 375455775) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
+> Destilado de: Manual 1 (id 375554050) v3, Manual 2 (id 375357451) v3, Manual 4 (id 375455754) v3, Manual 5 (id 375488541) v3, Manual 6 (id 375652353) v3, Manual 7 (id 375455775) v3 em 2026-10-05. Se a página estiver mais nova que isto, a página manda.
 
 Aplique item a item **só quando o diff tocar a área correspondente**. O `CLAUDE.md`
 do repo tem precedência: se ele definir diferente, vale o `CLAUDE.md`, e o item daqui

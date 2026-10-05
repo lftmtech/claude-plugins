@@ -102,7 +102,7 @@ Fonte de padrão: **Engineering Standard LFTM v4.1**, espaço DSP › Padrões. 
 | **Mudança sensível**: autenticação, autorização, dinheiro, dado pessoal, upload, integração externa, multi-tenancy, execução assíncrona, webhook, função administrativa, exportação de dados | Manual 8 §6 — Security by design (`375455796`): conferir se o card ou um ADR registra o threat modeling leve (SHOULD) e aplicar o checklist OWASP API Top 10 |
 | `.github/workflows/**`, `infra/**/*.bicep`, `*.bicepparam`, `Dockerfile*`, `.trivyignore*`, `dependabot.yml` | Esteira de CI/CD (`374571009`); Manual 7 (`375455775`) se toca ruleset/`ci-ok` |
 | `**/Migrations/**`, `*.sql`, `DbContext`, configuração de entidade | Versionamento de banco (`375062553`) + Manual 4 — Dados (`375455754`) |
-| Endpoint, `*.Contracts`, `contracts/openapi.yaml`, rota, status code, envelope de erro | Padrões de Contratos de API — vigente (`267583489`, antes «Padrões Imutáveis dos Contratos de API»; mesmo id) + Manual 5 (`375488541`) |
+| Endpoint, `*.Contracts`, `contracts/openapi.yaml`, rota, status code, envelope de erro | Padrões de Contratos de API (`267583489`, v4.1 aplicada em 2026-10-05 sobre o antigo «Padrões Imutáveis dos Contratos de API», mesmo id) + Manual 5 (`375488541`) |
 | Código .NET (camadas, módulos, handlers, config) | Manual 1 — Arquitetura (`375554050`) + Manual 2 — .NET (`375357451`) |
 | Front Next/React, BFF | Manual 3 — Frontend/BFF (`375062530`) |
 | Testes (back ou front) | Manual 6 — Testes (`375652353`) |
@@ -119,21 +119,21 @@ Fonte de padrão: **Engineering Standard LFTM v4.1**, espaço DSP › Padrões. 
    `checklist desatualizado: <página> v<carimbo> → v<atual>`.
 4. Leia a página inteira (`getConfluenceContent` ou equivalente) só se o diff não
    bastar ou se a página não tiver carimbo.
-5. **Contratos** é grande: busque só as regras relevantes (cabeçalho `### <n>.` da
-   R<n>) em vez de carregar ou citar a página inteira.
+5. **Contratos** é grande: busque só as regras relevantes (cabeçalho `### R<n> — ` da
+   regra; o guia prático usa `Passo n`, não colide) em vez de carregar ou citar a página inteira.
 
 No MCP do plugin (Rovo v2), `listConfluenceContentVersions` e `diffConfluenceContentVersions` **não** são
 ferramentas primárias: rode `discover` com o objetivo ("list Confluence content versions") e execute o nome
 retornado com `executeRead({ name, cloudId, inputs })` (cloudId de `getAccessibleAtlassianResources`, uma vez).
-Live doc também tem versões nessa API (o vigente de contratos estava em v21; o `twg` mostra outra numeração).
+Live doc também tem versões nessa API (contratos é live doc: o MCP devolve `ncsStepVersion`, o `twg` mostra outra numeração; compare pela data).
 
 Sem ferramenta de versões (conector claude.ai ou `twg`), leia a página das áreas
 tocadas e compare com o checklist.
-- A proposta v4.1 de contratos (`375062622`, filha do vigente, aguardando aprovação do
-  owner João Sousa) **não** é norma: o vigente `267583489` manda. Regra que só existe na
-  proposta vira no máximo **Baixa**, citando "(proposta v4.1, aguardando aprovação)".
-  Regra que a proposta numera mas que o Manual (5, 7) ou a Esteira já publicam vale pelo
-  nível dessas páginas.
+- A revisão v4.1 de contratos foi **aplicada na página vigente** `267583489` em 2026-10-05:
+  R1–R43 com nível MUST/SHOULD/MAY declarado em cada regra. A antiga proposta `375062622`
+  está marcada «[Substituída]» e não é fonte. Regra de contrato vale pelo nível que a `R<n>`
+  declara; quando o Manual (5, 7) repete a regra, o nível tem de coincidir — se divergir,
+  registre `padrão divergente: <página> × R<n>` no fim do relatório.
 - **Página viva × checklist:** se divergirem, vale a página; o relatório registra
   `checklist desatualizado: <página> v<carimbo> → v<atual>` (ou `<item>`) numa linha
   final, para alguém atualizar o plugin.
@@ -150,7 +150,6 @@ tocadas e compare com o checklist.
 | EXCEPTION vencida (`reviewBy`/`expired_at` no passado) ou incompleta | Média |
 | Desvio de **SHOULD** com justificativa registrada | não é achado |
 | **MAY** | nunca é achado |
-| Regra só da proposta de contratos v4.1 | no máximo Baixa |
 
 **Como verificar EXCEPTION:**
 - Contrato: `x-lftm-exception` na operação ou no schema, com os 9 campos `rules`,
@@ -207,7 +206,7 @@ cache, aderência ao card).
 - **Média** — desvio de SHOULD sem justificativa (ex.: biblioteca fora do default sem
   justificativa no PR, slice CQRS incompleta, metadados de endpoint faltando),
   EXCEPTION vencida ou incompleta, `CancellationToken` não propagado.
-- **Baixa** — melhoria pontual com ganho claro; regra só da proposta v4.1 de contratos.
+- **Baixa** — melhoria pontual com ganho claro.
 
 **Dado de cliente** (CPF, patrimônio, carteira, dado bancário) em código, fixture,
 seed ou log é Alta. Descreva o problema **sem repetir o valor**.

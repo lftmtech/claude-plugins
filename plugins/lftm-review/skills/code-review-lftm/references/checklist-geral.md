@@ -1,6 +1,6 @@
 # Checklist transversal — qualquer stack
 
-> Destilado de: Manual de Engenharia LFTM — índice (id 375586826) v2, Manual 3 (id 375062530) v2, Manual 4 (id 375455754) v2, Manual 5 (id 375488541) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
+> Destilado de: Manual de Engenharia LFTM — índice (id 375586826) v3, Manual 3 (id 375062530) v3, Manual 4 (id 375455754) v3, Manual 5 (id 375488541) v3 em 2026-10-05. Se a página estiver mais nova que isto, a página manda.
 
 Vale para todo PR. É o que distingue uma review útil de um linter caro: foco em
 comportamento e risco, não em forma.

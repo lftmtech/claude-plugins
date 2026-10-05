@@ -1,6 +1,6 @@
 # Checklist — frontend (Next/React)
 
-> Destilado de: Manual 3 (id 375062530) v2, Manual 6 (id 375652353) v2, Manual 7 (id 375455775) v2, Esteira (id 374571009) v2 em 2026-10-02. Se a página estiver mais nova que isto, a página manda.
+> Destilado de: Manual 3 (id 375062530) v3, Manual 6 (id 375652353) v3, Manual 7 (id 375455775) v3, Esteira (id 374571009) v3 em 2026-10-05. Se a página estiver mais nova que isto, a página manda.
 
 Aplique quando o diff tocar código de front (Next, React, SPA). "Situação atual" do
 `lftm-hub` registrada nas páginas é desvio conhecido.

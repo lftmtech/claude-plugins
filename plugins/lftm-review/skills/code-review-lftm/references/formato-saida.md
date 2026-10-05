@@ -101,8 +101,7 @@ regra violada com a fonte e a correção. O dev tem que conseguir agir sem abrir
 
 A **fonte** de achado de padrão do Engineering Standard é `<Página> <regra/seção> (<NÍVEL>)`:
 `Padrões de Contratos R31 (MUST)`, `Esteira §10 (MUST)`, `Manual 4 — Migrations (MUST)`.
-Regra só da proposta de contratos: `R26 (proposta v4.1, aguardando aprovação)`, no máximo
-Baixa. Achado do `CLAUDE.md` cita `CLAUDE.md (<seção>)`.
+Achado do `CLAUDE.md` cita `CLAUDE.md (<seção>)`.
 
 ```markdown
 **[Alta] Tenant lido do header em vez da claim**
