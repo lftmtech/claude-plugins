@@ -16,6 +16,12 @@
       "source": "./plugins/lftm-a11y",
       "description": "Auditoria de acessibilidade de telas React contra os Padrões Imutáveis de Acessibilidade LFTM (WCAG 2.2 AA / NBR 17225).",
       "version": "1.0.0"
+    },
+    {
+      "name": "lftm-structure",
+      "source": "./plugins/lftm-structure",
+      "description": "Auditoria de estrutura de pastas, nomenclatura de arquivos e aliases tsconfig em projetos Next.js front-end LFTM.",
+      "version": "1.0.0"
     }
   ]
 }

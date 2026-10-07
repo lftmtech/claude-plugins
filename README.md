@@ -4,6 +4,7 @@
 |---|---|
 | [`lftm-review`](#lftm-review) | Code review contra o Engineering Standard LFTM (local e PRs) |
 | [`lftm-a11y`](#lftm-a11y) | Auditoria de acessibilidade de telas React |
+| [`lftm-structure`](#lftm-structure) | Auditoria de estrutura de pastas, nomenclatura e aliases tsconfig em projetos front-end |
 
 ## lftm-review
 
@@ -91,3 +92,29 @@ usa a cópia em `plugins/lftm-a11y/skills/a11y-review-lftm/references/padroes.md
 Pré-requisitos: MCP Playwright para a inspeção no navegador (sem ele, só análise estática)
 e a tela rodando localmente ou em HML. Rota que exige login: deixe o navegador do Playwright
 já autenticado — o auditor não digita credenciais.
+
+## lftm-structure
+
+Audita a estrutura de pastas, nomenclatura de arquivos e aliases do `tsconfig.json` de
+qualquer projeto Next.js front-end LFTM contra os
+[Padrões de Estrutura e Nomenclatura](https://lftmtech.atlassian.net/wiki/spaces/DSP/pages/381845506).
+Roda 13 checks automáticos (PascalCase em pastas, pastas proibidas, catch-all 404, imports
+cruzados entre features, `libs/` no plural, `contexts/` dentro de features, aliases proibidos
+no tsconfig, entre outros), apresenta os desvios numerados, analisa o impacto de cada rename
+antes de aplicar e valida com build ao final.
+
+| Comando | O que faz |
+|---|---|
+| `/lftm-structure:review-structure` | Audita o projeto da pasta atual e apresenta desvios categorizados. Aplica só os fixes aprovados pelo dev e valida com build. |
+
+Também funciona em linguagem natural ("tem algo fora do padrão?", "audita a estrutura",
+"revisa nomenclatura").
+
+Não usa subagente — roda na sessão principal para poder aplicar fixes e conversar com o dev
+durante o processo.
+
+### Instalação
+
+```
+/plugin install lftm-structure@lftm
+```

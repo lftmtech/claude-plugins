@@ -1,0 +1,6 @@
+{
+  "name": "lftm-structure",
+  "description": "Auditoria de estrutura de pastas, nomenclatura de arquivos e aliases tsconfig em projetos Next.js front-end LFTM.",
+  "version": "1.0.0",
+  "author": { "name": "LFTM Tech" }
+}
