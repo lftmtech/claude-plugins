@@ -1,5 +1,5 @@
 ---
-name: lftm-file-structure
+name: file-structure-lftm
 description: Use when auditing, reviewing or organizing a LFTM front-end project's folder structure, file naming, or tsconfig aliases. Run when the user says "audita estrutura", "revisa nomenclatura", "verifica padrões LFTM", "tem algo fora do padrão?" or similar. Also trigger proactively when creating new features or moving files in a LFTM project.
 ---
 
