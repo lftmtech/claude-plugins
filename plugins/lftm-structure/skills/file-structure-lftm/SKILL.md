@@ -169,12 +169,11 @@ Não considerar um rename concluído enquanto todos os imports não forem atuali
 pnpm build   # ou npm run build / yarn build conforme o projeto
 ```
 
-**Não encerrar a tarefa enquanto o build não passar limpo.** O TypeScript captura imports quebrados que o editor pode não mostrar em tempo real. Se o build falhar:
+**Se o build falhar**, verifique se o erro foi causado por um fix aprovado nesta execução:
 
-1. Ler o erro — geralmente aponta para um import que não foi atualizado
-2. Corrigir o import
-3. Rodar o build novamente
-4. Repetir até passar
+1. Se sim, corrija o import afetado e rode o build novamente.
+2. Se não (falha preexistente, de ambiente ou fora do escopo), registre o erro e encerre a validação como inconclusiva.
+3. Não altere código adicional sem nova aprovação explícita do dev.
 
 ---
 
