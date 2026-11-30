@@ -24,7 +24,7 @@ Monte o texto pronto para a pessoa copiar e mandar. Curto, sem SQL e sem jargão
 Pedro, [bug / pedido / dúvida] do Mappi:
 
 O que aconteceu: <1 a 2 frases, como a pessoa descreveu>
-Onde: <tela ou etapa> · Mappa: <link do Hub, se houver> · Franquia: <nome>
+Onde: <tela ou etapa> · Mappa: <link do Hub da Lifetime (hub.lftm.com.br/mappi/analysis/...), se houver> · Franquia: <nome>
 Como reproduzir: <passos, se houver>
 O que já foi conferido: <o que você checou e descartou, ex.: "a reserva de emergência está completa, então não é a regra da Base de Segurança">
 O que pode estar errado: <sua hipótese, se tiver; senão "não identificado">

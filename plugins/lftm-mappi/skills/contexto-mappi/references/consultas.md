@@ -12,7 +12,16 @@ No macOS/Linux, `python3`. Para listas grandes: `--limite 1000` (máximo 2000). 
 
 ## Antes de consultar
 
-- **Peça o link do Hub** quando a dúvida for sobre um Mappa. O link tem os dois ids: `.../follow-up/client/<cliente_id>/clinic/<mappa_id>`. Com ele não precisa buscar por nome.
+- **Peça o link do Hub** quando a dúvida for sobre um Mappa. Vale o link de qualquer um dos dois Hubs: os dois terminam em `.../client/<cliente_id>/clinic/<mappa_id>`. Com ele não precisa buscar por nome.
+
+## Os dois links de um Mappa
+
+| Para quem | Hub | Modelo | Coluna |
+| --- | --- | --- | --- |
+| Franqueado | Hub da Mappi | `https://hub.mappibrasil.com.br/planner/clinics/follow-up/client/<cliente_id>/clinic/<mappa_id>` | `link_hub` |
+| Time da Mappi e Pedro (consulta) | Hub da Lifetime | `https://hub.lftm.com.br/mappi/analysis/client/<cliente_id>/clinic/<mappa_id>` | `link_time` (a consulta monta) |
+
+Para quem pergunta (time da Mappi) e no encaminhamento ao Pedro, mande o `link_time`. Mande o `link_hub` só quando a resposta for para repassar ao franqueado.
 - **Sem link, busque pelo que a pessoa tiver**: nome (com `LIKE`), e-mail, telefone ou CPF. Se vierem vários, mostre a lista curta (nome, franquia, data) e peça para escolher.
 - **Consulte o mínimo** para responder. Não traga CPF, e-mail ou telefone se a pergunta não pede.
 - **Na resposta, nada de SQL, nome de view ou de coluna.** Diga o que encontrou em linguagem de negócio.
@@ -27,6 +36,7 @@ No macOS/Linux, `python3`. Para listas grandes: `--limite 1000` (máximo 2000). 
 | `total_dividas` | Parcelas restantes × valor da parcela (com juros, não é saldo devedor) | ver `formulas.md` |
 | `*_brt` | Horário de Brasília | — |
 | `status` do Mappa | Rascunho, Em andamento, Diagnóstico pronto, Concluído, Recusado | — |
+| `status` da oportunidade | Na fila, Criada no Sugar, Ignorada | Só "Criada no Sugar" tem link no Sugar |
 | `iara_processando_ha_min` | Minutos desde que a análise da Iara começou, quando ainda está processando | Acima de ~15 min, a análise provavelmente falhou: encaminhar |
 
 Indicadores vazios (`NULL`) significam que o Mappa ainda não tem diagnóstico.
@@ -36,13 +46,13 @@ Indicadores vazios (`NULL`) significam que o Mappa ainda não tem diagnóstico.
 | View | Uma linha por | Para quê |
 | --- | --- | --- |
 | `suporte.clientes` | Cliente ou lead | Buscar pessoa, listar clientes de uma franquia, lead duplicado, etapa do cadastro, status do último Mappa, assinatura |
-| `suporte.mappas` | Mappa | Status, link do Hub, situação da Iara, indicadores do diagnóstico |
+| `suporte.mappas` | Mappa | Status, links do Mappa (ver "Os dois links de um Mappa"), situação da Iara, indicadores do diagnóstico |
 | `suporte.mappa_respostas` | Campo respondido de um Mappa | Conferir o que foi preenchido (sem dados de saúde) |
 | `suporte.mappa_diagnostico_completo` | Mappa | Diagnóstico inteiro, para o que os indicadores não cobrem (ex.: sonhos item a item, linha do tempo) |
 | `suporte.mappa_historico` | Mudança de status ou recusa | Linha do tempo do Mappa e justificativas de recusa |
 | `suporte.sonhos` | Sonho | Sonhos do cliente, valores, datas, prioridade |
 | `suporte.melhorias` | Melhoria da Iara | O que a Iara recomendou na análise mais recente |
-| `suporte.oportunidades_sugar` | Oportunidade | O que foi para o Sugar, o que travou e por quê |
+| `suporte.oportunidades_sugar` | Oportunidade | O que foi para o Sugar, o que travou e por quê, e o link da oportunidade no Sugar |
 | `suporte.pagamentos` | Pagamento | Aprovado, recusado, expirado, cupom usado, motivo da falha |
 | `suporte.assinaturas` | Assinatura | Situação, vencimento, renovação automática |
 | `suporte.cupons` | Cupom | Desconto, limite e quantas vezes foi usado |
@@ -58,7 +68,9 @@ Indicadores vazios (`NULL`) significam que o Mappa ainda não tem diagnóstico.
 
 ```sql
 SELECT cliente, franquia, planejador, status, criado_brt, atualizado_brt,
-       iara_status, iara_erro, iara_processando_ha_min, melhorias, recusas
+       iara_status, iara_erro, iara_processando_ha_min, melhorias, recusas,
+       LOWER(CONCAT('https://hub.lftm.com.br/mappi/analysis/client/', cliente_id,
+                    '/clinic/', mappa_id)) AS link_time, link_hub
 FROM suporte.mappas
 WHERE mappa_id = '<mappa_id do link>'
 ```
@@ -152,7 +164,9 @@ Inclui quem pagou com cupom de 100% (cortesia). Se a pessoa quiser só quem **ne
 ### Mappas de uma pessoa
 
 ```sql
-SELECT mappa_id, status, criado_brt, iara_status, link_hub
+SELECT mappa_id, status, criado_brt, iara_status,
+       LOWER(CONCAT('https://hub.lftm.com.br/mappi/analysis/client/', cliente_id,
+                    '/clinic/', mappa_id)) AS link_time, link_hub
 FROM suporte.mappas
 WHERE cliente_id = '<cliente_id>'
 ORDER BY criado_brt DESC
@@ -166,9 +180,24 @@ FROM suporte.melhorias WHERE mappa_id = '<mappa_id>' ORDER BY ordem
 ```
 
 ```sql
-SELECT produto_id, status, tentativas, ultimo_erro, entrou_na_fila_brt, ultima_tentativa_brt
+SELECT produto_id, status, tentativas, ultimo_erro, entrou_na_fila_brt, ultima_tentativa_brt,
+       'https://lftm.sugarondemand.com/#Opportunities/' + sugar_oportunidade_id AS link_sugar
 FROM suporte.oportunidades_sugar WHERE mappa_id = '<mappa_id>'
 ```
+
+### Oportunidades de um cliente ou de uma franquia
+
+```sql
+SELECT cliente, franquia, produto_id, status, ultimo_erro, entrou_na_fila_brt,
+       'https://lftm.sugarondemand.com/#Opportunities/' + sugar_oportunidade_id AS link_sugar
+FROM suporte.oportunidades_sugar
+WHERE cliente LIKE '%<nome>%'
+ORDER BY entrou_na_fila_brt DESC
+```
+
+Para uma franquia, troque o filtro por `franquia LIKE '%<franquia>%'`.
+
+**Link da oportunidade:** sempre que falar de uma oportunidade que já está no Sugar, mande o link (`link_sugar`), no formato `https://lftm.sugarondemand.com/#Opportunities/<id da oportunidade>`. O link só existe quando o status é "Criada no Sugar"; "Na fila" e "Ignorada" ainda não têm oportunidade lá, e `link_sugar` vem vazio.
 
 Erro com "Contact" ou "account": o cliente não está como contato com conta no Sugar (por exemplo, ainda é Lead lá). Isso se resolve no Sugar, ver `o-que-voce-resolve.md`.
 
