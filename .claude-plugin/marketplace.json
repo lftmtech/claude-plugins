@@ -27,7 +27,7 @@
       "name": "lftm-mappi",
       "source": "./plugins/lftm-mappi",
       "description": "Contexto de negócio do Mappi para o time da Mappi: regras e fórmulas do Mappa da Vida em linguagem simples, pré-triagem de supostos erros com consulta ao banco (views de leitura) e encaminhamento a produtos.",
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ]
 }

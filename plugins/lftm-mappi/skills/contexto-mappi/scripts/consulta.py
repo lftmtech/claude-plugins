@@ -87,12 +87,31 @@ FIM_DO_FROM = {"where", "group", "order", "having", "union", "except", "intersec
 NOME = r"\w+(?:\s*\.\s*\w+)*"
 
 
-def _normalizar(sql: str) -> str:
-    """Tira comentários e textos e troca [nome] por nome, para a análise."""
-    sem_comentarios = re.sub(r"--[^\n]*|/\*.*?\*/", " ", sql, flags=re.S)
-    sem_textos = re.sub(r"'(?:[^']|'')*'", "''", sem_comentarios)
+# Comentário, texto ('...'), [nome] ou "nome", lidos da esquerda para a direita
+# numa passada só: assim um -- dentro de um texto ou um ' dentro de [nome] não
+# confunde a análise.
+_TRECHOS = re.compile(
+    r"--[^\n]*|/\*.*?\*/|'(?:[^']|'')*'|\[(?:[^\]]|\]\])*\]|\"(?:[^\"]|\"\")*\"",
+    re.S,
+)
+
+
+def _trocar_trecho(m: re.Match) -> str:
+    t = m.group(0)
+    if t.startswith(("--", "/*")):
+        return " "
+    if t.startswith("'"):
+        return "''"
     # [db-mappi-prd] vira db_mappi_prd: continua sendo um nome, e não é "suporte".
-    return re.sub(r"\[([^\]]*)\]", lambda m: re.sub(r"\W", "_", m.group(1)) or "_", sem_textos)
+    return re.sub(r"\W", "_", t[1:-1]) or "_"
+
+
+def _normalizar(sql: str) -> str:
+    """Versão só para a análise: sem comentários e textos, [nome] vira nome.
+
+    Nunca é esta versão que vai para o banco (ela perde os textos dos filtros).
+    """
+    return _TRECHOS.sub(_trocar_trecho, sql)
 
 
 def _bloquear(motivo: str) -> None:
@@ -100,13 +119,15 @@ def _bloquear(motivo: str) -> None:
 
 
 def validar(sql: str) -> str:
-    """Recusa o que não for leitura das views do schema suporte.
+    """Recusa o que não for leitura das views do schema suporte; devolve a original.
 
     Lista do que passa (o resto é recusado): objetos `suporte.<view>`, nomes de
     CTE, subconsultas e as funções de FUNCOES_TABELA. A permissão do banco é a
     trava principal; esta é a segunda camada e por isso erra para o lado de recusar.
     """
     corpo = _normalizar(sql).strip().rstrip(";").strip()
+    if re.search(r"['\"\[]|/\*", corpo.replace("''", "")):
+        _bloquear("texto, nome ou comentário sem fechamento.")
     if ";" in corpo:
         _bloquear("só uma consulta por vez.")
     if not re.match(r"(?is)^(select|with)\b", corpo):
@@ -135,7 +156,8 @@ def validar(sql: str) -> str:
                       "Use só suporte.<view> (veja --views).")
     if _tem_virgula_no_from(corpo):
         _bloquear("junção por vírgula (FROM a, b) não é aceita; use JOIN.")
-    return corpo
+    # Vai para o banco a consulta original, com os textos dos filtros.
+    return sql.strip()
 
 
 def _tem_virgula_no_from(corpo: str) -> bool:
