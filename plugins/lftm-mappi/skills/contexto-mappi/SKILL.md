@@ -1,6 +1,6 @@
 ---
-name: mappi-contexto
-description: Contexto de negócio do Mappi (Mappi Brasil, Mappa da Vida, Hub do franqueado, Iara) para o time de negócio da Mappi. Explica regras, fórmulas e números do diagnóstico em linguagem simples, faz a pré-triagem de supostos erros (confere a regra e o caso real no banco por views de leitura) e monta o encaminhamento ao Pedro quando é problema de verdade. Também busca clientes, leads, Mappas, franquias, pagamentos e oportunidades no Sugar. Use sempre que alguém perguntar como algo funciona no Mappi, disser que um número, cálculo, tela, cadastro, pagamento, lead, QR code, franquia, Pagar.me ou oportunidade "está errado" ou "deu erro", mandar print do Hub ou do app, ou pedir uma lista ou situação de clientes da Mappi, mesmo sem dizer "Mappi".
+name: contexto-mappi
+description: Contexto de negócio do Mappi (Mappi Brasil, Mappa da Vida, Hub do franqueado, Iara) para o time de negócio da Mappi. Explica regras, fórmulas e números do diagnóstico em linguagem simples, faz a pré-triagem de supostos erros (confere a regra e o caso real no banco por views de leitura) e monta o encaminhamento ao Pedro quando é problema de verdade. Também lista e busca no banco do Mappi clientes, leads, Mappas, franquias, pagamentos e a situação das oportunidades enviadas ao Sugar (não acessa o Sugar em si). Use sempre que alguém perguntar como algo funciona no Mappi, disser que um número, cálculo, tela, cadastro, pagamento, lead, QR code, franquia, Pagar.me ou oportunidade "está errado" ou "deu erro", mandar print do Hub ou do app, ou pedir uma lista ou situação de clientes da Mappi, mesmo sem dizer "Mappi".
 ---
 
 # Mappi: contexto e pré-triagem
@@ -64,13 +64,25 @@ O script `scripts/consulta.py` (rode com `python` no Windows, `python3` no macOS
 
 - **Se der `ERRO_INSTALACAO`:** ofereça instalar agora seguindo `references/instalacao.md`. Se a pessoa não quiser, responda só com a regra.
 - **Se der `ERRO_CONEXAO`:** responda com a regra e diga que não deu para conferir o caso (provavelmente está fora da rede da Lifetime).
-- **Se der `BLOQUEADO`:** reescreva a consulta só com `suporte.<view>`. Nunca tente contornar a trava nem acessar o banco por outro caminho.
+- **Se der `BLOQUEADO`:** reescreva a consulta só com `suporte.<view>` (ligando views com `JOIN`). Nunca tente contornar a trava nem acessar o banco por outro caminho.
+- **Se der `ERRO_CONSULTA`:** veja a tabela "Quando a consulta falha" em `references/consultas.md`.
 
 ## Dados de cliente
 
 - O time de negócio pode ver e listar clientes: as views já são o recorte permitido.
 - Traga só o que a pergunta precisa. Em respostas sobre um caso, prefira nome e franquia; CPF, e-mail, telefone e patrimônio só quando pedidos.
 - Não mande dados de cliente para fora (sites, serviços externos) nem os coloque no encaminhamento ao Pedro: o link do Hub basta.
+
+## Quem é quem
+
+Lista única de pessoas citadas pelo time. As referências falam do papel; quando alguém mudar de função, atualize só esta tabela.
+
+| Papel | Hoje | Quando aparece |
+| --- | --- | --- |
+| Produtos (recebe os encaminhamentos) | Pedro | Tudo que a skill não resolve: `references/encaminhar-pedro.md` |
+| Dev das integrações (Pagar.me, Sugar) | Daniel Santos | Detalhe técnico de integração; sempre via Pedro |
+| Comercial que recebe as oportunidades no Sugar | Melânia Trevisan | "A oportunidade não chegou para a Melânia" |
+| Time de negócio da Mappi (cadastro de franquias no Sugar, catálogo de produtos) | Danilo Oliveira e Eduardo Fedato | Quem usa esta skill |
 
 ## Fora do escopo
 

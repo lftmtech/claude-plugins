@@ -30,6 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Nome antigo da skill mantido de propósito: evita reinstalar (ver setup.py).
 CONFIG_DIR = Path.home() / ".config" / "mappi-contexto"
 VENV_DIR = CONFIG_DIR / ".venv"
 DEFAULTS = {
@@ -79,29 +80,83 @@ def carregar_config() -> dict[str, str]:
     return cfg
 
 
-def validar(sql: str) -> str:
-    """Recusa o que não for leitura das views do schema suporte."""
+# Funções de tabela permitidas depois de FROM/JOIN/APPLY (sem schema).
+FUNCOES_TABELA = {"openjson", "string_split"}
+# Palavras que encerram a lista de tabelas de um FROM (os JOINs fazem parte dela).
+FIM_DO_FROM = {"where", "group", "order", "having", "union", "except", "intersect", "option", "for"}
+NOME = r"\w+(?:\s*\.\s*\w+)*"
+
+
+def _normalizar(sql: str) -> str:
+    """Tira comentários e textos e troca [nome] por nome, para a análise."""
     sem_comentarios = re.sub(r"--[^\n]*|/\*.*?\*/", " ", sql, flags=re.S)
     sem_textos = re.sub(r"'(?:[^']|'')*'", "''", sem_comentarios)
-    corpo = sem_textos.strip().rstrip(";").strip()
+    # [db-mappi-prd] vira db_mappi_prd: continua sendo um nome, e não é "suporte".
+    return re.sub(r"\[([^\]]*)\]", lambda m: re.sub(r"\W", "_", m.group(1)) or "_", sem_textos)
+
+
+def _bloquear(motivo: str) -> None:
+    raise ValueError(f"BLOQUEADO: {motivo}")
+
+
+def validar(sql: str) -> str:
+    """Recusa o que não for leitura das views do schema suporte.
+
+    Lista do que passa (o resto é recusado): objetos `suporte.<view>`, nomes de
+    CTE, subconsultas e as funções de FUNCOES_TABELA. A permissão do banco é a
+    trava principal; esta é a segunda camada e por isso erra para o lado de recusar.
+    """
+    corpo = _normalizar(sql).strip().rstrip(";").strip()
     if ";" in corpo:
-        raise ValueError("BLOQUEADO: só uma consulta por vez.")
+        _bloquear("só uma consulta por vez.")
     if not re.match(r"(?is)^(select|with)\b", corpo):
-        raise ValueError("BLOQUEADO: só consultas de leitura (SELECT) são permitidas.")
+        _bloquear("só consultas de leitura (SELECT) são permitidas.")
     if m := PROIBIDOS.search(corpo):
-        raise ValueError(f"BLOQUEADO: comando não permitido ({m.group(0).upper()}).")
-    # Objetos depois de FROM/JOIN/APPLY. Funções (seguidas de "(", ex.: OPENJSON) passam.
-    objetos = re.findall(r"(?i)\b(?:from|join|apply)\s+(\[?\w+\]?(?:\.\[?\w+\]?)?)(?![\w\].])(?!\s*\()", corpo)
-    for obj in objetos:
-        partes = [p.strip("[]").lower() for p in obj.split(".")]
-        if partes[0] in {"select", "("} or (len(partes) == 1 and partes[0] in ctes(corpo)):
+        _bloquear(f"comando não permitido ({m.group(0).upper()}).")
+    # Nome com 3 ou mais partes (banco.schema.objeto) em qualquer lugar.
+    if m := re.search(r"\b\w+\s*\.\s*\w+\s*\.\s*\w+", corpo):
+        _bloquear(f"'{m.group(0)}': use só suporte.<view>, sem nome de banco.")
+    # Função com schema (ex.: sys.fn_x(...)) em qualquer lugar.
+    if m := re.search(r"\b\w+\s*\.\s*\w+\s*\(", corpo):
+        _bloquear(f"'{m.group(0)}': função fora do permitido.")
+
+    nomes_cte = ctes(corpo)
+    for m in re.finditer(rf"(?i)\b(?:from|join|apply)\s+(?!\()({NOME})(\s*\()?", corpo):
+        partes = [p.strip().lower() for p in m.group(1).split(".")]
+        eh_funcao = m.group(2) is not None
+        if eh_funcao:
+            if len(partes) == 1 and partes[0] in FUNCOES_TABELA:
+                continue
+            _bloquear(f"'{m.group(1)}': função fora do permitido.")
+        if len(partes) == 1 and partes[0] in nomes_cte:
             continue
         if len(partes) != 2 or partes[0] != "suporte":
-            raise ValueError(
-                f"BLOQUEADO: '{obj}' não é uma view do schema suporte. "
-                "Use só suporte.<view> (veja --views)."
-            )
+            _bloquear(f"'{m.group(1)}' não é uma view do schema suporte. "
+                      "Use só suporte.<view> (veja --views).")
+    if _tem_virgula_no_from(corpo):
+        _bloquear("junção por vírgula (FROM a, b) não é aceita; use JOIN.")
     return corpo
+
+
+def _tem_virgula_no_from(corpo: str) -> bool:
+    """True se algum FROM lista tabelas separadas por vírgula, no mesmo nível."""
+    tokens = re.findall(r"\(|\)|,|\w+", corpo.lower())
+    for i, tok in enumerate(tokens):
+        if tok != "from":
+            continue
+        nivel = 0
+        for t in tokens[i + 1:]:
+            if t == "(":
+                nivel += 1
+            elif t == ")":
+                nivel -= 1
+                if nivel < 0:
+                    break
+            elif nivel == 0 and (t in FIM_DO_FROM):
+                break
+            elif nivel == 0 and t == ",":
+                return True
+    return False
 
 
 def ctes(corpo: str) -> set[str]:
@@ -146,7 +201,11 @@ def main(argv: list[str]) -> int:
     limite = LIMITE_PADRAO
     if "--limite" in argv:
         i = argv.index("--limite")
-        limite = min(int(argv[i + 1]), LIMITE_MAX)
+        valor = argv[i + 1] if i + 1 < len(argv) else ""
+        if not valor.isdigit() or int(valor) < 1:
+            print(f"ERRO_USO: --limite precisa de um número de 1 a {LIMITE_MAX}.", file=sys.stderr)
+            return 2
+        limite = min(int(valor), LIMITE_MAX)
         argv = argv[:i] + argv[i + 2:]
 
     cfg = carregar_config()
@@ -175,15 +234,22 @@ def main(argv: list[str]) -> int:
               "grp-mappi-suporte-leitura?", file=sys.stderr)
         return 3
 
-    cur = con.cursor()
-    cur.execute(sql)
-    cols = [c[0] for c in cur.description]
-    linhas = cur.fetchmany(limite + 1)
+    try:
+        cur = con.cursor()
+        cur.execute(sql)
+        cols = [c[0] for c in cur.description]
+        linhas = cur.fetchmany(limite + 1)
+    except Exception as e:  # noqa: BLE001
+        # Mensagem curta e estável (ex.: "Invalid object name 'suporte.x'"), sem traceback.
+        print(f"ERRO_CONSULTA: {str(e).splitlines()[0][:500]}", file=sys.stderr)
+        return 4
+    finally:
+        con.close()
+
     truncado = len(linhas) > limite
     imprimir(cols, linhas[:limite], truncado, limite)
     if argv == ["--teste"]:
         print("OK: acesso ao banco do Mappi funcionando.")
-    con.close()
     return 0
 
 

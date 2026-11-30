@@ -134,6 +134,21 @@ WHERE franquia LIKE '%<franquia>%'
 ORDER BY cadastrado_brt DESC
 ```
 
+### Clientes que pagaram e ainda não concluíram o Mappa
+
+```sql
+SELECT c.nome, c.franquia, c.planejador, c.virou_cliente_brt,
+       c.mappas, c.status_ultimo_mappa
+FROM suporte.clientes c
+WHERE EXISTS (SELECT 1 FROM suporte.pagamentos p
+              WHERE p.cliente_id = c.cliente_id AND p.status = 'Aprovado')
+  AND NOT EXISTS (SELECT 1 FROM suporte.mappas m
+                  WHERE m.cliente_id = c.cliente_id AND m.status = 'Concluído')
+ORDER BY c.franquia, c.virou_cliente_brt
+```
+
+Inclui quem pagou com cupom de 100% (cortesia). Se a pessoa quiser só quem **nem começou** o Mappa, troque o `NOT EXISTS` por `c.mappas = 0`. Pergunte qual dos dois ela quer quando não estiver claro. Para uma franquia só, acrescente `AND c.franquia LIKE '%<franquia>%'`.
+
 ### Mappas de uma pessoa
 
 ```sql
@@ -207,5 +222,8 @@ Use para confirmar a regra; explique em palavras, nunca cole a expressão na res
 | --- | --- |
 | `ERRO_INSTALACAO` | Seguir `instalacao.md` (uma vez por máquina) |
 | `ERRO_CONEXAO` | Fora da rede da Lifetime, ou conta fora do grupo de acesso. Responda só com a regra e diga que não deu para conferir o caso. |
-| `BLOQUEADO` | A consulta tentou algo fora do permitido. Reescreva usando só `suporte.<view>`. Nunca tente contornar. |
-| `Invalid object name 'suporte...'` | A view mudou depois de um release. Encaminhar ao Pedro. |
+| `BLOQUEADO` | A consulta tentou algo fora do permitido. Reescreva usando só `suporte.<view>`, ligando views com `JOIN` (junção por vírgula, `FROM a, b`, é recusada). Nunca tente contornar. |
+| `ERRO_CONSULTA: Invalid object name 'suporte...'` | A view mudou depois de um release. Encaminhar ao Pedro. |
+| `ERRO_CONSULTA: Invalid column name ...` | Coluna com nome errado. Confira com `--views` e refaça. |
+| `ERRO_CONSULTA` (outros) | Erro de escrita da consulta. Corrija e tente de novo; se persistir, responda só com a regra. |
+| `ERRO_USO` | Parâmetro do script errado (ex.: `--limite` sem número). Corrija a chamada. |

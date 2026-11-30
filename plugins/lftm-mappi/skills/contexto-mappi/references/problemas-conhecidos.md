@@ -13,21 +13,21 @@ Este arquivo lista os problemas reais do Mappi que já são conhecidos: coisas q
 
 ### Oportunidades que não chegam ao Sugar
 **Visto em:** 27/11/2026
-**Sintoma:** o Mappa foi concluído, mas a oportunidade nunca chega para a Melânia no Sugar. Em nov/2026 eram 13 oportunidades nessa situação.
+**Sintoma:** o Mappa foi concluído, mas a oportunidade nunca chega para o comercial no Sugar. Em nov/2026 eram 13 oportunidades nessa situação.
 **Com produtos:** sim, registrado.
 **Contorno:** quase sempre o motivo é o cadastro do cliente no Sugar: ele ainda está como Lead ou o contato não tem conta. Corrigindo no Sugar, a oportunidade é enviada sozinha (passo a passo em `o-que-voce-resolve.md`). Ainda não está definido quem é o dono dessa correção no Sugar.
 **Situação:** confirmar com o Pedro.
 
-### Oportunidades chegando incompletas para a Melânia
+### Oportunidades chegando incompletas no Sugar
 **Visto em:** 09/11/2026 e de novo em 23/11/2026
-**Sintoma:** a oportunidade chega no Sugar sem telefone, sem e-mail e com pouca informação. A Melânia não tem acesso ao Mappa do cliente. Em reuniões que levantaram várias oportunidades, chegam poucas ou chegam muito resumidas.
+**Sintoma:** a oportunidade chega no Sugar sem telefone, sem e-mail e com pouca informação. O comercial não tem acesso ao Mappa do cliente. Em reuniões que levantaram várias oportunidades, chegam poucas ou chegam muito resumidas.
 **Com produtos:** sim. O Lucas levou para o time em 23/11.
-**Contorno:** nenhum. Mandar o link do Mappa para a Melânia por fora.
+**Contorno:** nenhum. Mandar o link do Mappa para o comercial por fora.
 **Situação:** confirmar com o Pedro.
 
 ### Mappa que não gerou nenhuma oportunidade
 **Visto em:** 17/11/2026
-**Sintoma:** um Mappa concluído não gerou nenhuma oportunidade para a Melânia.
+**Sintoma:** um Mappa concluído não gerou nenhuma oportunidade no Sugar.
 **Com produtos:** sim. Foi para o time de IA e uma correção subiu em 18/11.
 **Contorno:** se acontecer de novo, conferir primeiro o cadastro do cliente no Sugar (item anterior). Se estiver certo, mandar o link do Mappa para o Pedro.
 **Situação:** confirmar com o Pedro se a correção de 18/11 resolveu.

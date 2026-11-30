@@ -250,7 +250,7 @@ Obs.: como fica a divisão quando há cupom de desconto comercial foi discutido 
 
 **Resposta modelo:** Fala! Tudo bem? A franquia é criada no Pagar.me a partir do cadastro no Sugar, por uma rotina que roda de madrugada, então leva até um dia. Ela só é criada se o cadastro estiver completo. Vale conferir no Sugar: data de início de contrato preenchida, CNPJ com 14 dígitos e nome do titular da conta com até 29 caracteres (pode abreviar, tipo "PLANEJ." ou "LTDA"). Ajustando, ela entra na próxima execução.
 
-Passo a passo em `o-que-voce-resolve.md`. Se tudo estiver certo e depois de dois dias ainda não aparecer, encaminhar para o Pedro (quem olha a integração é o Daniel Santos).
+Passo a passo em `o-que-voce-resolve.md`. Se tudo estiver certo e depois de dois dias ainda não aparecer, encaminhar para o Pedro (quem olha a integração é o dev das integrações).
 
 ---
 
@@ -273,7 +273,7 @@ Obs.: confirmar com o Pedro se o fluxo de prova de vida pelo app já foi entregu
 
 ### "O Mappa não gerou oportunidade para a Melânia" / "A oportunidade não chegou no Sugar"
 
-**O que está acontecendo:** quando um Mappa é concluído, as melhorias recomendadas viram oportunidades no Sugar para a Melânia. Para isso funcionar, o cliente precisa existir no Sugar como contato com conta. Se o cliente ainda está como Lead no Sugar, ou se o cadastro dele lá está incompleto, a oportunidade fica esperando e não chega. Assim que o cadastro é corrigido no Sugar, ela é enviada sozinha. (17/11 e 27/11/2026)
+**O que está acontecendo:** quando um Mappa é concluído, as melhorias recomendadas viram oportunidades no Sugar para o comercial. Para isso funcionar, o cliente precisa existir no Sugar como contato com conta. Se o cliente ainda está como Lead no Sugar, ou se o cadastro dele lá está incompleto, a oportunidade fica esperando e não chega. Assim que o cadastro é corrigido no Sugar, ela é enviada sozinha. (17/11 e 27/11/2026)
 
 **Como confirmar:**
 - O Mappa foi concluído?

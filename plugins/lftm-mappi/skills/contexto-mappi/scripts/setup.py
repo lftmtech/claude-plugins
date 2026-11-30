@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Instala o acesso da skill mappi-contexto ao banco do Mappi (uma vez por máquina).
+"""Instala o acesso da skill contexto-mappi ao banco do Mappi (uma vez por máquina).
 
 O que faz:
 1. cria um ambiente Python só da skill em ~/.config/mappi-contexto/.venv
@@ -20,11 +20,13 @@ import sys
 import venv
 from pathlib import Path
 
+# Pasta mantida com o nome antigo da skill (mappi-contexto) para não obrigar
+# quem já instalou a reinstalar. Se mudar aqui, mude também em consulta.py.
 CONFIG_DIR = Path.home() / ".config" / "mappi-contexto"
 VENV_DIR = CONFIG_DIR / ".venv"
 ENV_FILE = CONFIG_DIR / ".env"
 AQUI = Path(__file__).resolve().parent
-ENV_MODELO = """# Acesso da skill mappi-contexto ao banco do Mappi.
+ENV_MODELO = """# Acesso da skill contexto-mappi ao banco do Mappi.
 # Não há senha: o login é pela sua conta Microsoft da Lifetime.
 MAPPI_SERVER=sql-mappi-prd-brs-01.database.windows.net
 MAPPI_DATABASE=db-mappi-prd

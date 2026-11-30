@@ -1,6 +1,6 @@
 # Regras de negócio da Mappi
 
-Este arquivo reúne as regras de negócio do produto Mappi em linguagem simples. Ele serve para responder perguntas do time de negócio (Danilo Oliveira e Eduardo Fedato) sem depender do time de produtos. As regras foram conferidas contra o sistema em produção em novembro de 2026. Quando uma regra ainda está em aberto, o texto diz "Ainda não definido: encaminhar ao Pedro". Nesses casos, não responda com suposição.
+Este arquivo reúne as regras de negócio do produto Mappi em linguagem simples. Ele serve para responder perguntas do time de negócio da Mappi sem depender do time de produtos. As regras foram conferidas contra o sistema em produção em novembro de 2026. Quando uma regra ainda está em aberto, o texto diz "Ainda não definido: encaminhar ao Pedro". Nesses casos, não responda com suposição.
 
 Os exemplos com números são inventados. Servem só para ilustrar a regra.
 
@@ -268,7 +268,7 @@ Exemplo: cliente com dois filhos pequenos e seguro de vida abaixo do necessário
 ### Catálogo de produtos
 
 - A Iara só recomenda produtos de um catálogo fechado de 27 produtos.
-- **Quem mantém o catálogo é o time de negócio da Mappi (Danilo e Eduardo).**
+- **Quem mantém o catálogo é o time de negócio da Mappi.**
 - Um produto só aparece quando o Mappa do cliente precisa dele. Essa decisão é da Iara. Por isso é normal um produto nunca ter sido recomendado.
 
 | Área | Produtos |
@@ -303,7 +303,7 @@ Se perguntarem se alguma dessas três já começou: Ainda não definido: encamin
 
 - **Quando:** só quando o franqueado conclui o Mappa. Antes disso, nada vai para o Sugar.
 - **Como:** cada melhoria vira uma oportunidade no Sugar. O sistema envia as oportunidades a cada 5 minutos, sozinho.
-- **Para quem:** toda oportunidade nova é atribuída à Melânia Trevisan no Sugar.
+- **Para quem:** toda oportunidade nova é atribuída ao comercial responsável no Sugar (ver "Quem é quem" no SKILL.md).
 - **Uma por produto, por Mappa.** Se a Iara recomenda o mesmo produto duas vezes no mesmo Mappa, só uma oportunidade é criada.
 - **Mappa novo, oportunidades novas.** Cada Mappa novo do cliente gera oportunidades novas, numeradas por versão.
 - **Desde quando:** o envio começou no início de novembro de 2026. Mappas concluídos antes disso não geraram oportunidades.
@@ -330,7 +330,7 @@ Se perguntarem se alguma dessas três já começou: Ainda não definido: encamin
 
 ## 8. Franquias e franqueados
 
-- **O Sugar é a fonte.** Franquias e franqueados são cadastrados no Sugar, hoje pelo Danilo Oliveira. O sistema da Mappi copia esses dados do Sugar sozinho.
+- **O Sugar é a fonte.** Franquias e franqueados são cadastrados no Sugar, hoje pelo time de negócio da Mappi. O sistema da Mappi copia esses dados do Sugar sozinho.
 - Nome, CNPJ, contato, endereço, dados bancários e percentual de repasse são editados **só no Sugar**.
 - **Ativo ou inativo:** inativar no Sugar desativa no sistema da Mappi. Reativar no Sugar reativa.
 - **Dados bancários ficam só no Sugar.** O sistema da Mappi guarda apenas a identificação da franquia como recebedora no Pagar.me. Por que é assim: LGPD, para não espalhar dados bancários.
@@ -429,7 +429,7 @@ Use esta seção para responder "isso já existe?". Resposta curta: **nenhuma da
 - Para receber a parte dela, cada franquia precisa ser recebedora aprovada no Pagar.me. O Pagar.me exige uma prova de vida nesse cadastro.
 - **Por que importa:** em outubro de 2026 o cadastro dos franqueados foi recusado no Pagar.me e nenhuma franquia conseguia receber. Isso já foi resolvido.
 - **Objetivo:** colocar a prova de vida dentro do cadastro da franquia no sistema da Mappi, para franquias novas serem aprovadas sem esse problema.
-- **Situação:** ainda não existe. Está com Daniel Santos (dev) e Danilo Oliveira (negócio).
+- **Situação:** ainda não existe. Está com o dev das integrações e o time de negócio da Mappi.
 - Enquanto isso, cada franquia nova precisa regularizar o cadastro direto com o Pagar.me, fora do sistema.
 
 ---

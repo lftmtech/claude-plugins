@@ -16,7 +16,7 @@ A franquia só vira recebedor no Pagar.me se o cadastro dela no Sugar estiver co
 6. Salve e espere a próxima madrugada.
 7. No dia seguinte, veja se a franquia apareceu no Pagar.me.
 
-Se depois de dois dias com tudo preenchido ela ainda não aparecer, encaminhe para o Pedro com o nome da franquia e a data da última correção. Quem cuida da integração com o Pagar.me é o Daniel Santos.
+Se depois de dois dias com tudo preenchido ela ainda não aparecer, encaminhe para o Pedro com o nome da franquia e a data da última correção. Quem cuida da integração com o Pagar.me é o dev das integrações (ver "Quem é quem" no SKILL.md).
 
 ## 2. Franquia "recusada" no Pagar.me por prova de vida
 
@@ -25,7 +25,7 @@ Na primeira turma, as franquias ficaram como recusadas porque o Pagar.me pede pr
 1. Confirme primeiro que o cadastro no Sugar está completo (item 1).
 2. Abra um pedido com o suporte do Pagar.me (o time já tem um contato de suporte lá) informando a franquia e pedindo a ativação.
 3. Na primeira turma, o Pagar.me aceitou ativar as franquias sem a prova de vida.
-4. Se o Pagar.me pedir detalhes técnicos de como os dados são enviados, aí envolva o Pedro e o Daniel Santos.
+4. Se o Pagar.me pedir detalhes técnicos de como os dados são enviados, aí envolva o Pedro, que aciona o dev das integrações.
 
 ## 3. Lead de teste para treino, sem cobrança
 
@@ -68,7 +68,7 @@ Atenção:
 4. Se o cliente veio de anúncio e não havia lead, oriente o franqueado a usar o QR code ou o link da franquia nos próximos casos.
 5. Se o cliente já se cadastrou vinculado à franquia errada, a troca é transferência e vai para o Pedro.
 
-## 8. Oportunidade que não chegou para a Melânia
+## 8. Oportunidade que não chegou para o comercial no Sugar
 
 A oportunidade só vai para o Sugar quando o cliente está lá como contato com conta.
 
@@ -91,6 +91,10 @@ A oportunidade só vai para o Sugar quando o cliente está lá como contato com 
 1. Peça para atualizar a página.
 2. Se depois de atualizar ainda faltar alguma melhoria, mande o link do Mappa para o Pedro.
 
+## 11. Listas de clientes (ex.: quem pagou e ainda não fez o Mappa)
+
+Não existe relatório no app, mas a própria skill monta a lista consultando o banco, sem precisar do Pedro. Use as consultas prontas de `consultas.md` e responda com uma tabela curta (nome, franquia e o que importa para a pergunta). Se o acesso ao banco não estiver instalado, ofereça instalar (`instalacao.md`).
+
 ---
 
 ## O que não dá para fazer sozinho (vai para o Pedro)
@@ -99,7 +103,6 @@ Estas operações não têm tela no app. Hoje são feitas pelo time de produtos,
 
 - **Transferir clientes entre franquias.** Mande: nome de cada cliente e a franquia (e o franqueado) de destino. Confirme antes que a franquia de destino está ativa. Junto com o cliente vão o Mappa, os sonhos, os pagamentos, a assinatura e os cupons usados.
 - **Criar cupom de desconto**, inclusive um novo cupom de teste quando a franquia já usou o dela. Mande: franquia, percentual ou valor, quantos usos e validade.
-- **Listar clientes que pagaram e ainda não fizeram o Mappa.** Não existe relatório no app.
 - **Apagar um sonho ou marcar sonho como concluído.** Mande: link do Mappa e nome do sonho.
 - **Limpar ou "zerar" um Mappa** (por exemplo, para montar um exemplo de marketing).
 - **Corrigir qualquer dado direto na base** (CPF, franquia de um cliente, dados de assinatura). Atenção: mudar dado por fora do app não recalcula o diagnóstico nem chama a Iara de novo.

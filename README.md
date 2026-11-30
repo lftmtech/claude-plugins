@@ -122,11 +122,11 @@ durante o processo.
 
 ## lftm-mappi
 
-Skill `mappi-contexto` para o **time de negócio da Mappi** (não técnico). Primeira linha de
+Skill `contexto-mappi` para o **time de negócio da Mappi** (não técnico). Primeira linha de
 atendimento: descobre **se** um suposto erro é problema, explica regras e fórmulas do Mappa da
 Vida em linguagem simples, confere o caso real no banco e monta o encaminhamento ao time de
-produtos (Pedro) só quando é problema de verdade. Também busca e lista clientes, leads, Mappas,
-franquias, pagamentos e oportunidades no Sugar.
+produtos (Pedro) só quando é problema de verdade. Também busca e lista no banco clientes, leads,
+Mappas, franquias, pagamentos e a situação das oportunidades enviadas ao Sugar.
 
 | Comando | O que faz |
 |---|---|
@@ -162,7 +162,6 @@ PATH"), rede da Lifetime e conta no grupo de acesso. O `setup.py` instala o driv
 
 ### Manutenção
 
-As referências (`skills/mappi-contexto/references/`) são uma fotografia de novembro de 2026.
-Quando uma regra de negócio ou uma view mudar, atualize a referência correspondente. As views
-ficam fora das EF migrations do mappi-core (scripts em `plugins/lftm-mappi/sql/`): depois de cada release, rode `03_teste_views.sql`
-para garantir que nenhuma quebrou.
+As referências (`skills/contexto-mappi/references/`) são uma fotografia de novembro de 2026.
+Quando uma regra de negócio ou uma view mudar, atualize a referência correspondente. As consultas
+prontas e a lista de views usadas pela skill estão em `skills/contexto-mappi/references/consultas.md`.
