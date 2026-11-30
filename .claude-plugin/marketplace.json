@@ -22,6 +22,12 @@
       "source": "./plugins/lftm-structure",
       "description": "Auditoria de estrutura de pastas, nomenclatura de arquivos e aliases tsconfig em projetos Next.js front-end LFTM.",
       "version": "1.0.0"
+    },
+    {
+      "name": "lftm-mappi",
+      "source": "./plugins/lftm-mappi",
+      "description": "Contexto de negócio do Mappi para o time da Mappi: regras e fórmulas do Mappa da Vida em linguagem simples, pré-triagem de supostos erros com consulta ao banco (views de leitura) e encaminhamento a produtos.",
+      "version": "1.0.0"
     }
   ]
 }
