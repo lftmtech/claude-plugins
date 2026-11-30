@@ -62,6 +62,7 @@ As referências são uma fotografia de novembro de 2026. Se o banco (fórmulas, 
 
 O script `scripts/consulta.py` (rode com `python` no Windows, `python3` no macOS, pelo caminho absoluto da pasta desta skill) consulta só as views `suporte.*`, só leitura, com o login Microsoft da própria pessoa. Detalhes e consultas prontas em `references/consultas.md`.
 
+- **No chat do claude.ai (fora do Claude Code), não tente consultar nem instalar.** O banco só aceita conexões da rede da Lifetime, com o login Microsoft da pessoa, e o chat roda fora dela. Responda com a regra e, para conferir o caso real ou montar uma lista, diga: **"Para conferir isso no banco, utilize a skill no Claude Code."**
 - **Se der `ERRO_INSTALACAO`:** ofereça instalar agora seguindo `references/instalacao.md`. Se a pessoa não quiser, responda só com a regra.
 - **Se der `ERRO_CONEXAO`:** responda com a regra e diga que não deu para conferir o caso (provavelmente está fora da rede da Lifetime).
 - **Se der `BLOQUEADO`:** reescreva a consulta só com `suporte.<view>` (ligando views com `JOIN`). Nunca tente contornar a trava nem acessar o banco por outro caminho.

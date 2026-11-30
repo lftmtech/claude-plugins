@@ -166,9 +166,11 @@ def ctes(corpo: str) -> set[str]:
 def conectar(cfg: dict[str, str]):
     import mssql_python
 
+    # Sem "Connection Timeout" na string: o mssql-python 1.19 recusa a chave
+    # ("Connection string parsing failed"). O tempo limite vai em timeout=.
     base = (
         f"Server=tcp:{cfg['MAPPI_SERVER']},1433;Database={cfg['MAPPI_DATABASE']};"
-        "Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;"
+        "Encrypt=yes;TrustServerCertificate=no;"
     )
     modos = {
         "integrated": ["ActiveDirectoryIntegrated"],
@@ -177,7 +179,7 @@ def conectar(cfg: dict[str, str]):
     erros = []
     for modo in modos:
         try:
-            return mssql_python.connect(base + f"Authentication={modo};")
+            return mssql_python.connect(base + f"Authentication={modo};", timeout=30)
         except Exception as e:  # noqa: BLE001
             erros.append(f"{modo}: {str(e).splitlines()[0][:300]}")
     raise ConnectionError("ERRO_CONEXAO\n" + "\n".join(erros))

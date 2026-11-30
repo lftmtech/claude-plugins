@@ -52,7 +52,7 @@ Atenção:
 
 1. Leads do Mappa da Vida: hub.lftm.com.br/mappi/crm.
 2. Acompanhamento geral: hub.lftm.com.br/mappi/home.
-3. Se o módulo da Mappi não aparecer no menu, peça ao Pedro para revisar o perfil de acesso.
+3. Se o módulo da Mappi não aparecer no menu, o perfil de acesso da pessoa precisa ser revisto (item 12).
 
 ## 6. "Não consigo criar lead"
 
@@ -95,6 +95,24 @@ A oportunidade só vai para o Sugar quando o cliente está lá como contato com 
 
 Não existe relatório no app, mas a própria skill monta a lista consultando o banco, sem precisar do Pedro. Use as consultas prontas de `consultas.md` e responda com uma tabela curta (nome, franquia e o que importa para a pergunta). Se o acesso ao banco não estiver instalado, ofereça instalar (`instalacao.md`).
 
+## 12. Dar acesso a outra pessoa
+
+Primeiro pergunte **acesso a quê**: ao Hub (franqueado ou colaborador que vai usar o sistema) ou a esta skill (alguém do time de negócio que vai tirar dúvidas e consultar casos).
+
+**Acesso ao Hub (criar usuário, liberar o módulo da Mappi, revisar perfil):**
+
+1. Entre em hub.lftm.com.br/mappi/access.
+2. Crie ou ajuste o acesso da pessoa por lá.
+3. Se você não tiver acesso a essa página, peça ao Pedro, mandando: nome, e-mail, franquia e o que a pessoa precisa fazer no Hub.
+
+**Acesso a esta skill:**
+
+1. A pessoa entra no Claude com a conta da Lifetime. A skill vem pela organização: no chat ela explica regras; para consultar o banco, é preciso usar o **Claude Code**.
+2. Peça ao Pedro para incluir a conta Microsoft da pessoa no grupo de acesso ao banco do Mappi. Quem faz a inclusão é a TI.
+3. Com a inclusão feita, a pessoa abre o Claude Code na rede da Lifetime (escritório ou VPN) e pede: "instala o acesso ao banco do Mappi". A skill segue `instalacao.md`.
+
+Sem os passos 2 e 3, a skill funciona para explicar regras e fórmulas, mas não confere casos no banco.
+
 ---
 
 ## O que não dá para fazer sozinho (vai para o Pedro)
@@ -106,7 +124,7 @@ Estas operações não têm tela no app. Hoje são feitas pelo time de produtos,
 - **Apagar um sonho ou marcar sonho como concluído.** Mande: link do Mappa e nome do sonho.
 - **Limpar ou "zerar" um Mappa** (por exemplo, para montar um exemplo de marketing).
 - **Corrigir qualquer dado direto na base** (CPF, franquia de um cliente, dados de assinatura). Atenção: mudar dado por fora do app não recalcula o diagnóstico nem chama a Iara de novo.
-- **Liberar ou revisar perfil de acesso** (módulo da Mappi que não aparece, colaborador sem acesso).
+- **Liberar ou revisar perfil de acesso, quando a pessoa não consegue entrar em hub.lftm.com.br/mappi/access** (item 12). Mande: nome, e-mail, franquia e o que a pessoa precisa fazer no Hub.
 - **Qualquer erro que continua depois dos passos acima.**
 
 Ao encaminhar, mande sempre: o que a pessoa estava fazendo, o que esperava, o que apareceu (print), o link do Mappa ou o nome da franquia, e a data e hora.

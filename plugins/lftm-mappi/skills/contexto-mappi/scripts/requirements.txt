@@ -1,2 +1,2 @@
-mssql-python>=1.0
+mssql-python>=1.19,<2
 azure-identity>=1.17
