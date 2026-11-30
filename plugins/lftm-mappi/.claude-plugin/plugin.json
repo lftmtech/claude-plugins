@@ -1,6 +1,0 @@
-{
-  "name": "lftm-mappi",
-  "description": "Contexto de negócio do Mappi para o time da Mappi: explica regras e fórmulas do Mappa da Vida em linguagem simples, faz a pré-triagem de supostos erros conferindo o caso real no banco (views de leitura, login Entra ID) e encaminha ao time de produtos só o que é problema de verdade.",
-  "version": "1.0.0",
-  "author": { "name": "LFTM Tech" }
-}
