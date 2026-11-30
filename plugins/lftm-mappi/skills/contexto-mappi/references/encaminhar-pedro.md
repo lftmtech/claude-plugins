@@ -5,7 +5,7 @@ O Pedro (time de produtos) recebe o que a skill não resolve. O objetivo é que 
 ## Quando encaminhar
 
 - Parece bug de verdade: o número na tela não bate com a regra e com os dados do Mappa.
-- Algo que só produtos ou dev conseguem fazer: transferir clientes entre franquias, apagar ou corrigir dado, liberar acesso, mudar uma regra.
+- Algo que só produtos ou dev conseguem fazer: transferir clientes entre franquias, apagar ou corrigir dado, liberar acesso quando a pessoa não consegue entrar em hub.lftm.com.br/mappi/access, mudar uma regra.
 - Pedido de mudança ou ideia nova (ex.: importar leads por planilha, novo indicador).
 - Problema conhecido que voltou a acontecer ou está travando o trabalho.
 - Qualquer dúvida em que você não tenha certeza da resposta. **Na dúvida, encaminhe.** Uma resposta errada custa mais que um encaminhamento.

@@ -168,7 +168,7 @@ Encaminhar para o Pedro. Veja `o-que-voce-resolve.md`.
 
 **Resposta modelo:** Fala! Tudo bem? Os leads ficam no CRM da Mappi: hub.lftm.com.br/mappi/crm. Para acompanhar o geral, use hub.lftm.com.br/mappi/home. Se o módulo da Mappi não aparecer para você, me avisa que eu peço para revisarem seu perfil.
 
-Se o problema for perfil sem o módulo, encaminhar para o Pedro.
+Se o problema for perfil sem o módulo, quem tem acesso ajusta em hub.lftm.com.br/mappi/access (`o-que-voce-resolve.md`, item 12). Sem acesso a essa página, encaminhar para o Pedro.
 
 ---
 
