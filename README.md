@@ -5,6 +5,7 @@
 | [`lftm-review`](#lftm-review) | Code review contra o Engineering Standard LFTM (local e PRs) |
 | [`lftm-a11y`](#lftm-a11y) | Auditoria de acessibilidade de telas React |
 | [`lftm-structure`](#lftm-structure) | Auditoria de estrutura de pastas, nomenclatura e aliases tsconfig em projetos front-end |
+| [`lftm-mappi`](#lftm-mappi) | Contexto de negócio e pré-triagem de dúvidas do Mappi para o time da Mappi |
 
 ## lftm-review
 
@@ -118,3 +119,49 @@ durante o processo.
 ```
 /plugin install lftm-structure@lftm
 ```
+
+## lftm-mappi
+
+Skill `contexto-mappi` para o **time de negócio da Mappi** (não técnico). Primeira linha de
+atendimento: descobre **se** um suposto erro é problema, explica regras e fórmulas do Mappa da
+Vida em linguagem simples, confere o caso real no banco e monta o encaminhamento ao time de
+produtos (Pedro) só quando é problema de verdade. Também busca e lista no banco clientes, leads,
+Mappas, franquias, pagamentos e a situação das oportunidades enviadas ao Sugar.
+
+| Comando | O que faz |
+|---|---|
+| `/lftm-mappi:configurar` | Instala e testa o acesso ao banco do Mappi (uma vez por máquina) |
+
+No dia a dia, funciona em linguagem natural: "esse número de endividamento está certo?",
+"a franquia X não aparece no Pagar.me", "quais clientes da franquia Y ainda não pagaram?",
+ou um print do Hub.
+
+### Acesso ao banco
+
+- Somente leitura, só nas views do schema `suporte` do `db-mappi-prd`. As tabelas não são
+  visíveis.
+- Login pela conta Microsoft (Entra ID) de quem usa: tenta a conta do Windows e, se não der,
+  abre o login no navegador. **Não existe senha de banco.**
+- Quem acessa: membros do grupo do Entra `grp-mappi-suporte-leitura`. Dar ou tirar acesso é
+  incluir ou remover do grupo.
+- Só da rede da Lifetime (firewall do servidor).
+- O script `consulta.py` recusa escrita, objetos fora de `suporte` e limita as linhas
+  (padrão 200, máximo 2000).
+- Sem acesso ao banco, a skill continua explicando regras e fórmulas; só não confere casos.
+
+### Instalação
+
+```
+/plugin install lftm-mappi@lftm
+/lftm-mappi:configurar
+```
+
+Pré-requisitos: Python 3.10+ (no Windows, instalado pelo python.org com "Add python.exe to
+PATH"), rede da Lifetime e conta no grupo de acesso. O `setup.py` instala o driver
+`mssql-python` com pip, sem ODBC nem permissão de administrador.
+
+### Manutenção
+
+As referências (`skills/contexto-mappi/references/`) são uma fotografia de novembro de 2026.
+Quando uma regra de negócio ou uma view mudar, atualize a referência correspondente. As consultas
+prontas e a lista de views usadas pela skill estão em `skills/contexto-mappi/references/consultas.md`.
